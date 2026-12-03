@@ -14,7 +14,6 @@
     math:      { name: "Toán học", icon: "📐", page: "/math.html",     color: "#a78bfa" }
   };
   var ORDER = ["physics", "chemistry", "math"];
-  var GAME_FILES = { function_challenge: "function-challenge", "store-management": "store_management" };
   var CHECKIN = [2, 3, 4, 5, 6, 8, 15];
 
   function H() { return window.HDLG || null; }
@@ -43,17 +42,10 @@
   function lessonUrl(l) {
     return "/lesson.html?id=" + encodeURIComponent(l.id) + "&subject=" + encodeURIComponent(l.subject) + "&grade=" + encodeURIComponent(l.grade || "") + "&topic=" + encodeURIComponent(l.topic || "");
   }
+  // Một nguồn gắn game duy nhất: game-map.js
+  function hasGame(l) { return !!(window.HDLGResolveGame && window.HDLGResolveGame(l, l.subject, l.grade)); }
   function gameUrl(l) {
-    var t = l.game_type || "";
-    if (!t && window.HDLGResolveGame) {
-      var info = window.HDLGResolveGame(l, l.subject, l.grade);
-      if (info && info.url) return "/" + info.url.replace(/^\/+/, "");
-    }
-    if (!t) return lessonUrl(l);
-    if (t.indexOf("chemlab:") === 0) return "/phong_labhoahoc.html?lesson=" + encodeURIComponent(t.slice(8)) + "&lesson_id=" + encodeURIComponent(l.id);
-    if (t.indexOf("simulation:") === 0) return "/games/simulation.html?topic=" + encodeURIComponent(t.slice(11)) + "&lesson_id=" + encodeURIComponent(l.id);
-    if (t.indexOf("simulation_classic:") === 0) return "/games/simulation_classic.html?topic=" + encodeURIComponent(t.slice(19)) + "&lesson_id=" + encodeURIComponent(l.id);
-    return "/games/" + encodeURIComponent(GAME_FILES[t] || t) + ".html?lesson_id=" + encodeURIComponent(l.id);
+    return window.HDLGGameURL ? "/" + window.HDLGGameURL(l, l.subject, l.grade) : lessonUrl(l);
   }
 
   /* ---------- PHÂN TÍCH ---------- */
@@ -110,7 +102,7 @@
           if (s.game.avg < 60) weakGames.push({ l: l, g: s.game });
         }
         if (s.opened && !s.read) unfinished.push({ l: l, when: s.opened });
-        if (s.read && l.has_game && !s.game) noGame.push({ l: l });
+        if (s.read && hasGame(l) && !s.game) noGame.push({ l: l });
         if (s.read || s.opened) {
           var g = l.grade || 0; S.grades[g] = (S.grades[g] || 0) + 1;
           if (s.opened && s.opened > S.lastOpen) { S.lastOpen = s.opened; S.recentGrade = g; }

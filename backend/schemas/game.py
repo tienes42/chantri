@@ -24,5 +24,9 @@ class GameSessionOut(BaseModel):
 
 
 class GameEventCreate(BaseModel):
-    action: str = Field(min_length=1, max_length=100)
+    # 2 kiểu gửi đang có: {action, event_data} và {event_type/type, payload} (40 game mới)
+    action: str | None = Field(default=None, max_length=100)
+    event_type: str | None = Field(default=None, max_length=100)
+    type: str | None = Field(default=None, max_length=100)
     event_data: str | None = Field(default=None, max_length=4000)
+    payload: dict | list | None = None

@@ -86,17 +86,9 @@
   function lessonURL(subject, grade, l, hash) {
     return "lesson.html?id=" + encodeURIComponent(l.id) + "&subject=" + subject + "&grade=" + encodeURIComponent(l.grade || grade) + "&topic=" + encodeURIComponent(l.topic || "") + (hash || "");
   }
-  var GAME_FILES = { function_challenge: "function-challenge", "store-management": "store_management" };
-  function gameURL(l) {
-    if (window.HDLGResolveGame) {
-      var info = window.HDLGResolveGame(l, l.subject, l.grade);
-      if (info && info.url) return info.url;
-    }
-    var t = l.game_type || "store_management";
-    if (t.indexOf("chemlab:") === 0) return "phong_labhoahoc.html?lesson=" + encodeURIComponent(t.slice(8)) + "&lesson_id=" + encodeURIComponent(l.id);
-    if (t.indexOf("simulation:") === 0) return "games/simulation.html?topic=" + encodeURIComponent(t.slice(11)) + "&lesson_id=" + encodeURIComponent(l.id);
-    if (t.indexOf("simulation_classic:") === 0) return "games/simulation_classic.html?topic=" + encodeURIComponent(t.slice(19)) + "&lesson_id=" + encodeURIComponent(l.id);
-    return "games/" + encodeURIComponent(GAME_FILES[t] || t) + ".html?lesson_id=" + encodeURIComponent(l.id);
+  // Bài học từ API không có trường subject → phải truyền môn của trang vào (game-map.js)
+  function gameURL(l, subject, grade) {
+    return window.HDLGGameURL ? window.HDLGGameURL(l, subject, grade) : lessonURL(subject, grade, l);
   }
   function challengeURL(subject, grade) {
     return "challenge.html?subject=" + subject + "&grade=" + encodeURIComponent(grade) + "&from=" + encodeURIComponent(location.pathname + location.search);
@@ -105,7 +97,7 @@
     var r, i;
     for (i = 0; i < a.rows.length; i++) { r = a.rows[i]; if (!r.read) return { icon: "📖", title: "Học bài tiếp theo", text: r.l.title, btn: "Vào học", url: lessonURL(subject, grade, r.l) }; }
     for (i = 0; i < a.rows.length; i++) { r = a.rows[i]; if (!r.quiz) return { icon: "🧠", title: "Ôn lại Kiểm tra nhanh", text: r.l.title, btn: "Ôn tập", url: lessonURL(subject, grade, r.l, "#questionSection") }; }
-    for (i = 0; i < a.rows.length; i++) { r = a.rows[i]; if (r.hasGame && !r.game) return { icon: "🎮", title: "Vượt qua Thử thách thực tế", text: r.l.title, btn: "Chơi ngay", url: gameURL(r.l) }; }
+    for (i = 0; i < a.rows.length; i++) { r = a.rows[i]; if (r.hasGame && !r.game) return { icon: "🎮", title: "Vượt qua Thử thách thực tế", text: r.l.title, btn: "Chơi ngay", url: gameURL(r.l, subject, grade) }; }
     return { icon: "🏆", title: "Bạn đã hoàn thành toàn bộ lớp " + grade + "!", text: "Giữ phong độ bằng Thử thách nhanh của lớp này.", btn: "Thử thách", url: challengeURL(subject, grade) };
   }
   function rank(m) {
@@ -251,7 +243,7 @@
           (r.hasGame ? '<span class="gp-chip' + (r.game ? " ok" : "") + '" title="Vượt qua game Thử thách thực tế">🎮 ' + (r.game ? "Qua" : "Chưa") + "</span>" : "") +
           '<span class="gp-chip" title="Sao đã nhận">⭐ ' + r.stars + "</span>" +
           '</div><div class="gp-acts"><a href="' + esc(lessonURL(opts.subject, opts.grade, r.l)) + '">' + (r.read ? "Ôn bài" : "Học") + "</a>" +
-          (r.hasGame ? '<a href="' + esc(gameURL(r.l)) + '">Game</a>' : "") + "</div></div>";
+          (r.hasGame ? '<a href="' + esc(gameURL(r.l, opts.subject, opts.grade)) + '">Game</a>' : "") + "</div></div>";
       });
       h += "</details>";
     });

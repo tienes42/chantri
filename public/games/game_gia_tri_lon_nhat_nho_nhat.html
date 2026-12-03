@@ -279,7 +279,7 @@ body { background: radial-gradient(120% 90% at 50% 0%, #062822 0%, #041513 55%, 
 
 <script>
 "use strict";
-const LESSON_ID = 1112;
+const LESSON_ID = Number(new URLSearchParams(location.search).get("lesson_id")) || 1112;
 const GAME_KEY = "l12-ch01-ung-dung-dao-ham";
 const GAME_FONT = "'Lexend'";
 const FALLBACK_LESSON = {

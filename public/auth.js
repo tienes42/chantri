@@ -612,6 +612,30 @@
     }).catch(function (e) { console.error("[HDLG] Lỗi khởi tạo Firebase:", e); state.ready = true; readyResolve(null); });
   }
 
+  /* Gắn Firebase ID token vào yêu cầu /api/games/ của chính web này → máy chủ tự xác thực người chơi
+     (không còn tin user_id / firebase_uid do trình duyệt tự khai). Không có token = khách. */
+  var rawFetch = window.fetch;
+  function isOwnGamesApi(u) {
+    try {
+      var x = new URL(u, location.href);
+      return x.pathname.indexOf("/api/games/") === 0 &&
+        (x.origin === location.origin || x.hostname === "127.0.0.1" || x.hostname === "localhost");
+    } catch (e) { return false; }
+  }
+  if (rawFetch) window.fetch = function (input, init) {
+    var self = this, args = arguments;
+    if (!configured || !isOwnGamesApi(typeof input === "string" ? input : (input && input.url) || "")) return rawFetch.apply(self, args);
+    var waitUser = Promise.race([ready, new Promise(function (r) { setTimeout(function () { r(user); }, 4000); })]);
+    return waitUser.then(function (u) { return u ? u.getIdToken() : null; }).catch(function () { return null; }).then(function (tok) {
+      if (!tok) return rawFetch.apply(self, args);
+      var opts = Object.assign({}, init || {});
+      var h = new Headers(opts.headers || (typeof input !== "string" && input.headers) || {});
+      h.set("Authorization", "Bearer " + tok);
+      opts.headers = h;
+      return rawFetch.call(self, input, opts);
+    });
+  };
+
   window.HDLG = {
     ready: ready, configured: configured,
     get user() { return user; },
