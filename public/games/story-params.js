@@ -3,7 +3,7 @@
       - 📘 Lý thuyết & Công thức trọng tâm (theo bài học mới)
       - 🎯 Chốt nhiệm vụ (Đọc xong cốt truyện cần làm gì?)
    2. Hội thoại mỗi chặng thêm 1 câu nhắc xem khung Nhiệm vụ chặng.
-   3. Khung "🎯 Nhiệm vụ chặng" (góc dưới trái) tự mở mỗi chặng mới: ① Đề cho ② Cần đạt ③ Gợi ý cách tính ④ Việc của bạn.
+   3. Khung "🎯 Nhiệm vụ chặng" (góc dưới trái) tự mở mỗi chặng mới: Đề cho · Gợi ý cách tính · Việc của bạn (+ Điều kiện đạt khi đã mua Gợi ý 2).
       Mở khóa miễn phí Gợi ý 1. */
 (function () {
   "use strict";
@@ -125,7 +125,9 @@
 
     /* 2. Công thức & cách tính (từ Gợi ý 1 + điều kiện vùng xanh) */
     var greenText = "";
-    try {
+    /* Điều kiện vùng xanh là phần thưởng của Gợi ý 2 (thường ghi luôn đáp án) → chỉ hiện khi đã mua */
+    var hintLv = (S && Array.isArray(S.hints) && typeof S.stage === "number") ? (S.hints[S.stage] || 0) : 0;
+    if (hintLv >= 2) try {
       if (GM && typeof GM.greenTag === "function") greenText = cleanHtml(GM.greenTag());
       else if (kd && kd.green) greenText = cleanHtml(kd.green);
     } catch (e) {}
@@ -347,17 +349,18 @@
       var g = extractStageGuide();
       var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
       var lis = function (a) { return a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join(""); };
-      var sec = function (color, label, inner) { return "<div class='hdlg-qg-sec'><span class='hdlg-qg-lbl' style='color:" + color + "'>" + label + "</span>" + inner + "</div>"; };
+      var no = 0, NUM = "①②③④";
+      var sec = function (color, label, inner) { return "<div class='hdlg-qg-sec'><span class='hdlg-qg-lbl' style='color:" + color + "'>" + NUM[no++] + " " + label + "</span>" + inner + "</div>"; };
       var steps = g.controls.map(function (c) { return "Chỉnh " + c; });
       if (g.controlHint) steps.push("Cách chỉnh: " + g.controlHint);
       steps.push("Bấm nút «" + g.execLabel + "» ở dưới màn hình để kiểm tra.");
       var stage = $("stageTitleLabel") ? cleanHtml($("stageTitleLabel").textContent).replace(/[▼▾]/g, "").trim() : "";
       if ($("hdlgQGTitle")) $("hdlgQGTitle").textContent = "🎯 Nhiệm vụ " + (stage || "chặng");
       if ($("hdlgQGBody")) $("hdlgQGBody").innerHTML =
-        sec("#fcd34d", "① Đề cho", g.paramList.length ? "<ul>" + lis(g.paramList) + "</ul>" : "<div>" + esc(g.paramsText) + "</div>") +
-        (g.green ? sec("#4ade80", "② Cần đạt", "<div>" + esc(g.green) + "</div>") : "") +
-        (g.hint ? sec("#c084fc", "③ Gợi ý cách tính", "<div>" + esc(g.hint) + "</div>") : "") +
-        sec("#38bdf8", "④ Việc của bạn", "<ol>" + lis(steps) + "</ol>");
+        sec("#fcd34d", "Đề cho", g.paramList.length ? "<ul>" + lis(g.paramList) + "</ul>" : "<div>" + esc(g.paramsText) + "</div>") +
+        (g.green ? sec("#4ade80", "Điều kiện đạt (Gợi ý 2 đã mua)","<div>" + esc(g.green) + "</div>") : "") +
+        (g.hint ? sec("#c084fc", "Gợi ý cách tính", "<div>" + esc(g.hint) + "</div>") : "") +
+        sec("#38bdf8", "Việc của bạn", "<ol>" + lis(steps) + "</ol>");
       var card = $("hdlgQuickGuideCard");
       if (card) card.classList.toggle("open", !!panelOpen);
       if (window.HDLGMath && typeof window.HDLGMath.render === "function" && card) {
@@ -429,6 +432,11 @@
       if (key !== lastStageKey) { lastStageKey = key; panelOpen = true; }
       setTimeout(updateQuickGuidePanel, 60); /* chờ game vẽ xong bảng số liệu của chặng */
     }).observe(bar, { attributes: true, attributeFilter: ["class"] });
+    /* mua gợi ý xong (đóng bảng gợi ý) → cập nhật khung để hiện thêm điều kiện đạt */
+    var hm = $("hintModal");
+    if (hm) new MutationObserver(function () {
+      if (hm.classList.contains("hidden") && !bar.classList.contains("hidden")) updateQuickGuidePanel();
+    }).observe(hm, { attributes: true, attributeFilter: ["class"] });
   }
 
   if (!patch()) {
