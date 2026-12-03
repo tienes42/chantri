@@ -924,7 +924,7 @@ function goBackToLesson() {
   location.href = "../index.html";
 }
 function applyLessonTexts() {
-  $("introLessonTitle").textContent = `Bài: ${LESSON.title} — ${LESSON.description || ""}`;
+  $("introLessonTitle").textContent = /^(Bài|Chương|Chủ đề) /i.test(LESSON.title || "") ? LESSON.title : `Bài: ${LESSON.title}`;
   $("introSubject").textContent = LESSON.subject_label || "VẬT LÝ 10 · KẾT NỐI TRI THỨC";
 }
 

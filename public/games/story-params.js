@@ -2,11 +2,9 @@
    1. Bổ sung vào cốt truyện mở đầu (#introStory):
       - 📘 Lý thuyết & Công thức trọng tâm (theo bài học mới)
       - 🎯 Chốt nhiệm vụ (Đọc xong cốt truyện cần làm gì?)
-   2. Bổ sung vào hội thoại mỗi chặng (GM.stageLines / stageLines):
-      - 📊 Thông số để tính toán: toàn bộ số liệu, bảng sổ ghi trên cảnh, hằng số (r, T, m, U, I, R, f…), giới hạn an toàn.
-      - 📐 Công thức & cách tính (theo bài học mới): công thức áp dụng và hướng thay số cụ thể của chặng.
-      - 🎯 Chốt lại nhiệm vụ (Cần làm gì): chỉ rõ cần chỉnh thanh trượt / núm xoay / linh kiện nào và bấm nút nào để chạy.
-   3. Mở khóa miễn phí Gợi ý 1 (Cách lập luận & công thức) và hiển thị nút "📋 Thông số & Nhiệm vụ" ngay trong màn chơi. */
+   2. Hội thoại mỗi chặng thêm 1 câu nhắc xem khung Nhiệm vụ chặng.
+   3. Khung "🎯 Nhiệm vụ chặng" (góc dưới trái) tự mở mỗi chặng mới: ① Đề cho ② Cần đạt ③ Gợi ý cách tính ④ Việc của bạn.
+      Mở khóa miễn phí Gợi ý 1. */
 (function () {
   "use strict";
   if (window.__hdlgStoryParams) return;
@@ -209,7 +207,13 @@
       paramsText: cleanHtml(paramsText),
       formulaText: cleanHtml(formulaText),
       actionText: cleanHtml(actionText),
-      execLabel: execLabel
+      execLabel: execLabel,
+      /* bản tách dòng cho khung Nhiệm vụ chặng */
+      paramList: paramParts.map(cleanHtml).join(" · ").split(" · ").filter(function (s, i, a) { return s && a.indexOf(s) === i; }),
+      green: greenText,
+      hint: hint1Text,
+      controls: pDesc.map(cleanHtml),
+      controlHint: chint
     };
   }
 
@@ -231,37 +235,19 @@
               : L.some(function (x) { return x && x.who === "F"; }) ? "F"
               : (L[L.length - 1] && L[L.length - 1].who) || "A";
 
-      var lParams = { who: who, __p: 1 };
-      var lFormula = { who: who, __p: 1 };
-      var lAction = { who: who, __p: 1 };
-      var cached = null;
-      function getG() {
-        if (!cached) cached = extractStageGuide();
-        return cached;
-      }
       bullets.clear();
-
-      Object.defineProperty(lParams, "text", {
-        enumerable: true,
-        get: function () { return "📊 Thông số để tính toán: " + getG().paramsText; }
-      });
-      Object.defineProperty(lFormula, "text", {
-        enumerable: true,
-        get: function () { return "📐 Công thức & cách tính: " + getG().formulaText; }
-      });
-      Object.defineProperty(lAction, "text", {
-        enumerable: true,
-        get: function () { return "🎯 Chốt lại nhiệm vụ (Cần làm gì): " + getG().actionText; }
-      });
-
-      setTimeout(updateQuickGuidePanel, 80);
-      return L.concat([lParams, lFormula, lAction]);
+      /* Chi tiết (đề cho, cần đạt, chỉnh gì) nằm trong khung Nhiệm vụ chặng tự mở – lời thoại chỉ nhắc 1 câu */
+      return L.concat([{ who: who, __p: 1, text: "🎯 Khung «Nhiệm vụ chặng» ở góc dưới bên trái sẽ ghi sẵn: đề cho gì, cần đạt gì, chỉnh gì và bấm nút nào." }]);
     } catch (e) {
       return L;
     }
   }
 
   window.__hdlgEnrichStageLines = enrichStageLines;
+
+  var MISSION_INNER =
+    "<div class='font-extrabold text-emerald-300 mb-0.5'>🎯 Vào chơi bạn làm gì?</div>" +
+    "<div>Mỗi chặng, khung <b>🎯 Nhiệm vụ chặng</b> tự mở ở góc dưới bên trái: <b>đọc đề → tính → chỉnh trên màn hình → bấm nút ▶</b>.</div>";
 
   /* Làm giàu cốt truyện mở đầu (#introStory) để chốt rõ lý thuyết bài học mới & việc cần làm */
   function enrichIntroStoryHtml(rawHtml) {
@@ -300,10 +286,7 @@
 
       var missionBlock =
         "<div class='hdlg-intro-summary mt-2 p-2.5 rounded-xl bg-emerald-950/75 border border-emerald-400/50 text-[11.5px] leading-relaxed text-emerald-100'>" +
-          "<div class='font-extrabold text-emerald-300 mb-0.5'>🎯 Chốt lại: Vào màn chơi bạn cần làm gì?</div>" +
-          "<div><b>Bước 1:</b> Đọc kỹ dòng <b>📊 Thông số để tính toán</b> và <b>📐 Công thức & cách tính</b> xuất hiện ngay trong lời thoại của nhân vật ở mỗi chặng (hoặc bấm nút <b>📋 Thông số & Nhiệm vụ</b> ở góc dưới trái).<br>" +
-          "<b>Bước 2:</b> Thay các thông số đã cho vào công thức để tính ra giá trị cần tìm, rồi <b>kéo thanh trượt / xoay núm / chọn linh kiện</b> trên màn hình.<br>" +
-          "<b>Bước 3:</b> Bấm nút hành động màu xanh lá (<b>▶</b>) ở góc dưới để chạy kiểm chứng và hoàn thành cả 3 chặng!</div>" +
+          MISSION_INNER +
         "</div>";
 
       return html + theoryBlock + missionBlock;
@@ -328,7 +311,8 @@
       "#hdlgQuickGuideCard{display:none;margin-bottom:8px;background:rgba(9,18,36,.96);color:#f1f5f9;border:2px solid #38bdf8;border-radius:16px;padding:11px 13px;font-size:12px;line-height:1.48;box-shadow:0 12px 30px rgba(0,0,0,.7);backdrop-filter:blur(8px);max-height:52vh;overflow-y:auto}" +
       "#hdlgQuickGuideCard.open{display:block}" +
       ".hdlg-qg-sec{margin-bottom:7px}.hdlg-qg-sec:last-child{margin-bottom:0}" +
-      ".hdlg-qg-lbl{font-weight:800;display:block;margin-bottom:2px}";
+      ".hdlg-qg-lbl{font-weight:800;display:block;margin-bottom:2px}" +
+      "#hdlgQuickGuideCard ul,#hdlgQuickGuideCard ol{margin:0;padding-left:18px}#hdlgQuickGuideCard ul{list-style:disc}#hdlgQuickGuideCard ol{list-style:decimal}#hdlgQuickGuideCard li{margin:1px 0}";
     document.head.appendChild(st);
 
     var wrap = document.createElement("div");
@@ -336,14 +320,12 @@
     wrap.innerHTML =
       "<div id='hdlgQuickGuideCard'>" +
         "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;border-bottom:1px solid rgba(148,163,184,.25);padding-bottom:4px'>" +
-          "<strong style='color:#38bdf8;font-size:12.5px'>📋 Tóm tắt Thông số · Công thức · Nhiệm vụ</strong>" +
-          "<button type='button' id='hdlgQuickGuideClose' style='background:none;border:0;color:#94a3b8;font-weight:900;font-size:14px;cursor:pointer'>✕</button>" +
+          "<strong id='hdlgQGTitle' style='color:#38bdf8;font-size:13px'>🎯 Nhiệm vụ chặng</strong>" +
+          "<button type='button' id='hdlgQuickGuideClose' aria-label='Thu gọn' style='background:none;border:0;color:#94a3b8;font-weight:900;font-size:14px;cursor:pointer'>✕</button>" +
         "</div>" +
-        "<div class='hdlg-qg-sec'><span class='hdlg-qg-lbl' style='color:#fcd34d'>📊 Thông số để tính toán:</span><div id='hdlgQGParams'></div></div>" +
-        "<div class='hdlg-qg-sec'><span class='hdlg-qg-lbl' style='color:#c084fc'>📐 Công thức & cách tính:</span><div id='hdlgQGFormula'></div></div>" +
-        "<div class='hdlg-qg-sec'><span class='hdlg-qg-lbl' style='color:#4ade80'>🎯 Chốt nhiệm vụ (Cần làm gì):</span><div id='hdlgQGAction'></div></div>" +
+        "<div id='hdlgQGBody'></div>" +
       "</div>" +
-      "<button type='button' id='hdlgQuickGuideBtn'>📋 Thông số & Nhiệm vụ</button>";
+      "<button type='button' id='hdlgQuickGuideBtn'>🎯 Nhiệm vụ chặng</button>";
     document.body.appendChild(wrap);
 
     $("hdlgQuickGuideBtn").addEventListener("click", function () {
@@ -363,9 +345,19 @@
       if (!GM && typeof stFn !== "function") return;
       ensureQuickGuideUI();
       var g = extractStageGuide();
-      if ($("hdlgQGParams")) $("hdlgQGParams").textContent = g.paramsText;
-      if ($("hdlgQGFormula")) $("hdlgQGFormula").textContent = g.formulaText;
-      if ($("hdlgQGAction")) $("hdlgQGAction").textContent = g.actionText;
+      var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+      var lis = function (a) { return a.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join(""); };
+      var sec = function (color, label, inner) { return "<div class='hdlg-qg-sec'><span class='hdlg-qg-lbl' style='color:" + color + "'>" + label + "</span>" + inner + "</div>"; };
+      var steps = g.controls.map(function (c) { return "Chỉnh " + c; });
+      if (g.controlHint) steps.push("Cách chỉnh: " + g.controlHint);
+      steps.push("Bấm nút «" + g.execLabel + "» ở dưới màn hình để kiểm tra.");
+      var stage = $("stageTitleLabel") ? cleanHtml($("stageTitleLabel").textContent).replace(/[▼▾]/g, "").trim() : "";
+      if ($("hdlgQGTitle")) $("hdlgQGTitle").textContent = "🎯 Nhiệm vụ " + (stage || "chặng");
+      if ($("hdlgQGBody")) $("hdlgQGBody").innerHTML =
+        sec("#fcd34d", "① Đề cho", g.paramList.length ? "<ul>" + lis(g.paramList) + "</ul>" : "<div>" + esc(g.paramsText) + "</div>") +
+        (g.green ? sec("#4ade80", "② Cần đạt", "<div>" + esc(g.green) + "</div>") : "") +
+        (g.hint ? sec("#c084fc", "③ Gợi ý cách tính", "<div>" + esc(g.hint) + "</div>") : "") +
+        sec("#38bdf8", "④ Việc của bạn", "<ol>" + lis(steps) + "</ol>");
       var card = $("hdlgQuickGuideCard");
       if (card) card.classList.toggle("open", !!panelOpen);
       if (window.HDLGMath && typeof window.HDLGMath.render === "function" && card) {
@@ -411,9 +403,32 @@
       if (introEl && introEl.innerHTML && introEl.innerHTML.indexOf("hdlg-intro-summary") < 0) {
         introEl.innerHTML = enrichIntroStoryHtml(introEl.innerHTML);
       }
+      /* game đã tự chèn bản cũ (dài) trước khi file này tải xong → thay bằng bản ngắn */
+      var oldBlock = introEl && introEl.querySelector(".hdlg-intro-summary");
+      if (oldBlock) oldBlock.innerHTML = MISSION_INNER;
       setTimeout(updateQuickGuidePanel, 200);
+      watchActionBar();
     }
     return patched;
+  }
+
+  /* Tự mở khung Nhiệm vụ khi vào chặng mới (thanh nút chơi hiện ra); ẩn tạm khi đang thoại / chạy / xem kết quả */
+  var lastStageKey = null;
+  function watchActionBar() {
+    var bar = $("gameplayActionBar");
+    if (!bar || bar.__hdlgObs || !window.MutationObserver) return;
+    bar.__hdlgObs = true;
+    new MutationObserver(function () {
+      if (bar.classList.contains("hidden")) {
+        var card = $("hdlgQuickGuideCard");
+        if (card) card.classList.remove("open");
+        return;
+      }
+      var S = G("S");
+      var key = ($("stageTitleLabel") ? $("stageTitleLabel").textContent : "") + "|" + (S && S.stage);
+      if (key !== lastStageKey) { lastStageKey = key; panelOpen = true; }
+      setTimeout(updateQuickGuidePanel, 60); /* chờ game vẽ xong bảng số liệu của chặng */
+    }).observe(bar, { attributes: true, attributeFilter: ["class"] });
   }
 
   if (!patch()) {

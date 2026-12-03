@@ -301,6 +301,7 @@
   };
 
   /* [môn, lớp, "đầu tên bài (chữ thường)" hoặc "mã chương topic", game]
+     Game có nhiều đề (A/B/C, mỗi đề một nội dung): ghi "game:set=B" để mở đúng đề của bài đó.
      Duyệt từ trên xuống, dòng khớp đầu tiên thắng → luật theo TÊN BÀI đặt trước luật theo CHƯƠNG. */
   const RULES = [
     // ---------- VẬT LÝ 6 ----------
@@ -308,29 +309,32 @@
     ["physics", 6, "bài 2: đo khối lượng", "game_khoiluong"],
     ["physics", 6, "bài 4: thang nhiệt độ celsius", "game_nhietdo"],
     ["physics", 6, "bài 7: biến dạng của lò xo", "game_luc"],
-    ["physics", 6, "bài 8: trọng lực", "game_trong_luong_nang_luong"],
+    ["physics", 6, "bài 8: trọng lực", "game_trong_luong_nang_luong:set=A"],              // thang máy, khinh khí cầu, thả hàng
     ["physics", 6, "bài 10: lực ma sát và lực cản", "game_lucmasat"],
-    ["physics", 6, "bài 11: năng lượng và sự truyền năng lượng", "game_trong_luong_nang_luong"],
-    ["physics", 6, "bài 12: bảo toàn năng lượng", "game_trong_luong_nang_luong"],
+    ["physics", 6, "bài 11: năng lượng và sự truyền năng lượng", "game_trong_luong_nang_luong:set=C"], // đèn, pin mặt trời, điện cho bản
+    ["physics", 6, "bài 12: bảo toàn năng lượng", "game_trong_luong_nang_luong:set=C"],
     // ---------- VẬT LÝ 7 ----------
     ["physics", 7, "bài 1: tốc độ chuyển động", "game_speed"],
     ["physics", 7, "bài 5: mô tả sóng âm", "game_amthanh"],
     ["physics", 7, "bài 9: sự phản xạ ánh sáng", "game_anhsang"],
     ["physics", 7, "bài 10: ảnh của vật qua gương phẳng", "game_guongphang"],
     ["physics", 7, "bài 11: nam châm", "game_namcham"],
-    ["physics", 7, "bài 14: nam châm điện", "game_nam_cham_dien"],
+    ["physics", 7, "bài 13: từ trường trái đất", "game_nam_cham_dien:set=A"],          // la bàn, lạc trong rừng
+    ["physics", 7, "bài 14: nam châm điện", "game_nam_cham_dien:set=B"],               // cần cẩu, rơ-le
     // ---------- VẬT LÝ 8 ----------
     ["physics", 8, "bài 1: khối lượng riêng", "simulation_classic:khoi-luong-rieng"],
     ["physics", 8, "bài 3: tác dụng của chất lỏng lên vật đặt trong nó", "simulation:luc-day-archimedes"],
-    ["physics", 8, "bài 5: áp suất chất lỏng", "game_chat_luu"],
-    ["physics", 8, "bài 7: đòn bẩy và ứng dụng", "game_moment_luc_don_bay"],
+    ["physics", 8, "bài 4: áp suất trên một bề mặt", "game_chat_luu:set=C"],           // máy nén thủy lực p = F/S
+    ["physics", 8, "bài 5: áp suất chất lỏng", "game_chat_luu:set=A"],                 // trạm cấp nước
+    ["physics", 8, "bài 6: tác dụng làm quay của lực", "game_moment_luc_don_bay:set=A"],
+    ["physics", 8, "bài 7: đòn bẩy và ứng dụng", "game_moment_luc_don_bay:set=B"],     // bập bênh, xà beng
     ["physics", 8, "bài 10: mạch điện đơn giản", "game_dien"],
     ["physics", 8, "bài 13: sự truyền nhiệt", "game_nhietnang"],
     // ---------- VẬT LÝ 9 ----------
     ["physics", 9, "bài 1: công và công suất", "game_congsuat"],
-    ["physics", 9, "bài 2: động năng. thế năng. cơ năng", "game_co_nang_khuc_xa"],
-    ["physics", 9, "bài 3: khúc xạ ánh sáng", "game_co_nang_khuc_xa"],
-    ["physics", 9, "bài 4: phản xạ toàn phần", "game_co_nang_khuc_xa"],
+    ["physics", 9, "bài 2: động năng. thế năng. cơ năng", "game_co_nang_khuc_xa:set=A"],
+    ["physics", 9, "bài 3: khúc xạ ánh sáng", "game_co_nang_khuc_xa:set=B"],
+    ["physics", 9, "bài 4: phản xạ toàn phần", "game_co_nang_khuc_xa:set=C"],          // cáp quang
     ["physics", 9, "bài 5: tán sắc ánh sáng", "game_anhsangmau"],
     ["physics", 9, "bài 6: thấu kính hội tụ", "game_quanghoc"],
     ["physics", 9, "bài 8: điện trở. định luật ohm", "game_ohm"],
@@ -344,51 +348,66 @@
     ["physics", 10, "bài 7: gia tốc", "game_giatoc"],
     ["physics", 10, "bài 11: tổng hợp và phân tích lực", "force_real_life_game"],
     ["physics", 10, "bài 12: định luật 1 và định luật 2 newton", "game_newton"],
-    ["physics", 10, "bài 19: cơ năng và định luật bảo toàn cơ năng", "game_nang_luong"],
-    ["physics", 10, "bài 20: động lượng", "game_dong_luong"],
-    ["physics", 10, "bài 27: khối lượng riêng và áp suất chất lỏng", "game_chat_luu"],
-    ["physics", 10, "l10-ch06-chuyen-dong-tron", "game_chuyen_dong_tron_lo_xo"],
-    ["physics", 10, "l10-ch07-bien-dang-ap-suat", "game_chuyen_dong_tron_lo_xo"],
+    ["physics", 10, "bài 17: công và công suất", "game_nang_luong:set=A"],              // xe điện, từng kWh
+    ["physics", 10, "bài 18: động năng và thế năng", "game_nang_luong:set=B"],          // thế năng ↔ động năng
+    ["physics", 10, "bài 19: cơ năng và định luật bảo toàn cơ năng", "game_nang_luong:set=B"],
+    ["physics", 10, "bài 20: động lượng", "game_dong_luong:set=A"],                     // thử va chạm, xung lượng
+    ["physics", 10, "bài 21: định luật bảo toàn động lượng", "game_dong_luong:set=C"],  // các loại va chạm
+    ["physics", 10, "bài 24: moment lực", "game_chuyen_dong_tron_lo_xo:set=A"],
+    ["physics", 10, "bài 27: khối lượng riêng và áp suất chất lỏng", "game_chat_luu:set=A"],
+    ["physics", 10, "l10-ch06-chuyen-dong-tron", "game_chuyen_dong_tron_lo_xo:set=B"],
+    ["physics", 10, "l10-ch07-bien-dang-ap-suat", "game_chuyen_dong_tron_lo_xo:set=C"], // biến dạng, Hooke
     // ---------- VẬT LÝ 11 ----------
-    ["physics", 11, "l11-ch01-dao-dong", "game_dao_dong"],
-    ["physics", 11, "bài 6: mô tả sóng", "game_song_co"],
-    ["physics", 11, "bài 8: sóng điện từ", "game_song_dien_tu_giao_thoa_tu_dien"],
-    ["physics", 11, "bài 9: giao thoa sóng cơ", "game_song_dien_tu_giao_thoa_tu_dien"],
-    ["physics", 11, "bài 10: giao thoa ánh sáng", "game_song_dien_tu_giao_thoa_tu_dien"],
-    ["physics", 11, "bài 11: sóng dừng", "game_song_dien_tu_giao_thoa_tu_dien"],
+    ["physics", 11, "bài 5: dao động tắt dần", "game_dao_dong:set=C"],                   // chống rung, cộng hưởng
+    ["physics", 11, "l11-ch01-dao-dong", "game_dao_dong:set=B"],                         // con lắc, lò xo
+    ["physics", 11, "bài 6: mô tả sóng", "game_song_co:set=A"],
+    ["physics", 11, "bài 7: sóng ngang, sóng dọc", "game_song_co:set=C"],               // sóng địa chấn P/S
+    ["physics", 11, "bài 8: sóng điện từ", "game_song_dien_tu_giao_thoa_tu_dien:set=C"],
+    ["physics", 11, "bài 9: giao thoa sóng cơ", "game_song_dien_tu_giao_thoa_tu_dien:set=B"],
+    ["physics", 11, "bài 10: giao thoa ánh sáng", "game_song_dien_tu_giao_thoa_tu_dien:set=A"], // khe Young
+    ["physics", 11, "bài 11: sóng dừng", "game_song_dien_tu_giao_thoa_tu_dien:set=B"],
     ["physics", 11, "bài 13: khái niệm điện trường", "game_dien_truong"],
-    ["physics", 11, "bài 14: điện trường đều", "game_dien_truong_deu"],
-    ["physics", 11, "bài 16: điện thế và hiệu điện thế", "game_dien_the"],
-    ["physics", 11, "bài 18: cường độ dòng điện", "game_dong_dien"],
-    ["physics", 11, "bài 19: điện trở. định luật ohm", "game_dong_dien"],   // game Ohm lớp 11 (có R phụ thuộc nhiệt độ), không phải game_ohm lớp 9
-    ["physics", 11, "bài 20: nguồn điện và suất điện động", "game_dong_dien"],
-    ["physics", 11, "bài 21: định luật ohm cho toàn mạch", "game_dong_dien"],
+    ["physics", 11, "bài 14: điện trường đều", "game_dien_truong_deu:set=A"],
+    ["physics", 11, "bài 16: điện thế và hiệu điện thế", "game_dien_the:set=A"],
+    ["physics", 11, "bài 18: cường độ dòng điện", "game_dong_dien:set=A"],
+    ["physics", 11, "bài 19: điện trở. định luật ohm", "game_dong_dien:set=A"],   // game Ohm lớp 11 (có R phụ thuộc nhiệt độ), không phải game_ohm lớp 9
+    ["physics", 11, "bài 20: nguồn điện và suất điện động", "game_dong_dien:set=A"],
+    ["physics", 11, "bài 21: định luật ohm cho toàn mạch", "game_dong_dien:set=A"],
+    ["physics", 11, "bài 22: năng lượng và công suất điện", "game_dong_dien:set=B"],  // A = UIt
     // ---------- VẬT LÝ 12 ----------
-    ["physics", 12, "l12-ch01-vat-li-nhiet", "game_vat_ly_nhiet_khi_ly_tuong"],
-    ["physics", 12, "l12-ch02-khi-li-tuong", "game_vat_ly_nhiet_khi_ly_tuong"],
-    ["physics", 12, "bài 13: cảm ứng từ và lực từ", "game_tu_truong"],
+    ["physics", 12, "bài 2: nội năng", "game_vat_ly_nhiet_khi_ly_tuong:set=B"],         // ΔU = A + Q
+    ["physics", 12, "bài 3: nhiệt độ", "game_vat_ly_nhiet_khi_ly_tuong"],
+    ["physics", 12, "l12-ch01-vat-li-nhiet", "game_vat_ly_nhiet_khi_ly_tuong:set=A"],   // chuyển thể, c, λ, L
+    ["physics", 12, "l12-ch02-khi-li-tuong", "game_vat_ly_nhiet_khi_ly_tuong:set=C"],   // pV/T
+    ["physics", 12, "bài 13: cảm ứng từ và lực từ", "game_tu_truong:set=A"],            // lực Ampère
     ["physics", 12, "bài 14: từ thông. hiện tượng cảm ứng điện từ", "game_cam_ung_dien_tu"],
-    ["physics", 12, "bài 15: đại cương về dòng điện xoay chiều", "game_mach_xoay_chieu"],
-    ["physics", 12, "bài 16: máy biến áp", "game_mach_rlc"],
+    ["physics", 12, "bài 15: đại cương về dòng điện xoay chiều", "game_mach_xoay_chieu:set=A"],
+    ["physics", 12, "bài 16: máy biến áp", "game_mach_rlc:set=C"],                      // anten, truyền tải thủy điện
     ["physics", 12, "bài 18: hệ thức einstein", "game_thuyet_tuong_doi"],
-    ["physics", 12, "bài 19: phản ứng hạt nhân", "game_hat_nhan"],
+    ["physics", 12, "bài 19: phản ứng hạt nhân", "game_hat_nhan:set=A"],
+    ["physics", 12, "bài 20: phản ứng phân hạch", "game_hat_nhan:set=B"],               // nhà máy, tokamak
+    ["physics", 12, "bài 21: hiện tượng phóng xạ", "game_hat_nhan:set=C"],              // iốt, định tuổi
+    ["physics", 12, "bài 22: độ phóng xạ", "game_hat_nhan:set=C"],
     // ---------- TOÁN ----------
-    ["math", 1, "l1-cd07-do-dai", "game_do_luong"],
-    ["math", 1, "bài 34: xem giờ đúng", "game_do_luong"],
-    ["math", 1, "bài 36: thực hành xem lịch và giờ", "game_do_luong"],
+    ["math", 1, "l1-cd07-do-dai", "game_do_luong:set=A"],
+    ["math", 1, "bài 34: xem giờ đúng", "game_do_luong:set=B"],
+    ["math", 1, "bài 35: các ngày trong tuần", "game_do_luong:set=C"],
+    ["math", 1, "bài 36: thực hành xem lịch và giờ", "game_do_luong:set=C"],
     ["math", 10, "bài 15: hàm số", "store_management"],
     ["math", 10, "bài 16: hàm số bậc hai", "store_management"],
     ["math", 11, "l11-ch09-dao-ham", "function-challenge"],
-    ["math", 12, "bài 1: tính đơn điệu và cực trị", "game_ung_dung_dao_ham"],
-    ["math", 12, "bài 3: đường tiệm cận", "game_ung_dung_dao_ham"],
-    ["math", 12, "bài 4: khảo sát sự biến thiên", "game_ung_dung_dao_ham"],
+    ["math", 12, "bài 1: tính đơn điệu và cực trị", "game_ung_dung_dao_ham:set=B"],
+    ["math", 12, "bài 3: đường tiệm cận", "game_ung_dung_dao_ham:set=C"],
+    ["math", 12, "bài 4: khảo sát sự biến thiên", "game_ung_dung_dao_ham:set=B"],
     ["math", 12, "l12-ch01-ung-dung-dao-ham", "game_gia_tri_lon_nhat_nho_nhat"],
-    ["math", 12, "l12-ch02-vecto-khong-gian", "game_toa_do_oxyz"],
-    ["math", 12, "l12-ch03-phan-tan-ghep-nhom", "game_on_tap_thpt"],
+    ["math", 12, "l12-ch02-vecto-khong-gian", "game_toa_do_oxyz:set=A"],
+    ["math", 12, "bài 15: phương trình đường thẳng trong không gian", "game_toa_do_oxyz:set=C"],
+    ["math", 12, "bài 16: công thức tính góc", "game_toa_do_oxyz:set=C"],
+    ["math", 12, "l12-ch05-phuong-phap-toa-do-khong-gian", "game_toa_do_oxyz:set=B"], // mặt phẳng, mặt cầu
     ["math", 12, "l12-ch04-nguyen-ham-tich-phan", "game_nguyen_ham"],
-    ["math", 12, "l12-ch05-phuong-phap-toa-do-khong-gian", "game_toa_do_oxyz"],
-    ["math", 12, "l12-ch06-xac-suat-co-dieu-kien", "game_on_tap_thpt"]
+    ["math", 12, "l12-ch06-xac-suat-co-dieu-kien", "game_on_tap_thpt:set=C"]            // phân loại thanh long bằng Bayes
   ];
+
 
   function chooseKey(s, g, topic, title) {
     const ti = String(title || "").trim().toLowerCase();

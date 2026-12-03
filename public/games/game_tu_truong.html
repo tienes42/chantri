@@ -340,6 +340,9 @@ function saveSetState() {
 function chooseSet() {
   if (!SETS) return;
   SETST = loadSetState(); const n = SETS.length, all = [...Array(n).keys()];
+  /* Mở đúng đề của bài học (?set=A|B|C do game-map.js gắn) – chỉ áp dụng lần chọn đầu tiên */
+  const qset = (new URLSearchParams(location.search).get("set") || "").toUpperCase().charCodeAt(0) - 65;
+  if (!window.__hdlgSetApplied && qset >= 0 && qset < n) { window.__hdlgSetApplied = true; SETST.done = SETST.done.filter(i => i !== qset); if (SETST.cur !== qset) { SETST.cur = qset; SETST.prog = { stage: 0, won: [], score: [], hints: [] }; } }
   const valid = Number.isInteger(SETST.cur) && SETST.cur >= 0 && SETST.cur < n;
   if (!valid || SETST.done.includes(SETST.cur)) {
     let pool = all.filter(i => !SETST.done.includes(i));
@@ -369,7 +372,7 @@ function renderSetIntro() {
   const h1 = document.querySelector("#introModal h1"); if (h1) { if (!h1.dataset.t) h1.dataset.t = h1.textContent; h1.textContent = set.title || h1.dataset.t; }
   const chips = SETS.map((st, i) => { const done = SETST.done.includes(i), cur = i === SETX; return `<div class="set-chip ${cur ? "cur" : ""} ${done ? "done" : ""} rounded-xl px-2 py-1 text-[11px] font-black text-center"><div>${done ? "✅" : cur ? "▶" : "🔒"} ĐỀ ${SETCODE(i)}</div><div class="text-[10px] font-bold opacity-80 truncate">${cur || done ? st.name : "Bí mật"}</div></div>`; }).join("");
   const stages = set.stages.map((g, i) => `<div class="set-stage rounded-xl px-2 py-1.5 text-[11px] font-bold flex items-center gap-1.5 ${S.won[i] ? "won" : ""}"><span class="text-base">${g.icon}</span><span class="flex-1 leading-tight">Chặng ${i + 1}: ${g.name}</span><span>${S.won[i] ? "✅" : i === S.stage && resume ? "⏯" : ""}</span></div>`).join("");
-  box.innerHTML = `<div class="set-box rounded-2xl p-3"><div class="flex items-center justify-between gap-2 flex-wrap"><div class="text-sm font-black text-amber-200">🎲 ĐỀ ${SETCODE(SETX)}/${SETS.length} · ${set.icon} ${set.name}</div><div class="text-[10px] text-slate-300 font-bold">Vòng ${SETST.round} · ${set.stages.length} chặng · 4 kết cục</div></div>
+  box.innerHTML = `<div class="set-box rounded-2xl p-3"><div class="flex items-center justify-between gap-2 flex-wrap"><div class="text-sm font-black text-amber-200">🎲 ĐỀ ${SETCODE(SETX)} · ${set.icon} ${set.name}</div><div class="text-[10px] text-slate-300 font-bold">Vòng ${SETST.round} · ${set.stages.length} chặng · 4 kết cục</div></div>
     <div class="text-[11px] text-slate-300 mt-1 leading-snug">${set.blurb || ""}</div>
     <div class="grid grid-cols-3 gap-1.5 mt-2">${chips}</div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 mt-2">${stages}</div>
@@ -1023,7 +1026,7 @@ function goBackToLesson() {
   location.href = "../index.html";
 }
 function applyLessonTexts() {
-  $("introLessonTitle").textContent = `Bài: ${LESSON.title} — ${LESSON.description || ""}`;
+  $("introLessonTitle").textContent = /^(Bài|Chương|Chủ đề) /i.test(LESSON.title || "") ? LESSON.title : `Bài: ${LESSON.title}`;
   $("introSubject").textContent = LESSON.subject_label || "VẬT LÝ 12 · KẾT NỐI TRI THỨC";
 }
 
