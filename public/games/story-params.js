@@ -78,6 +78,32 @@
     return out.slice(0, 8);
   }
 
+  /* Gợi ý 1 miễn phí chỉ giữ công thức – che các con số kết quả bằng "?"
+     shortcut: dò bằng regex trên câu chữ, có thể sót/che nhầm vài câu lạ; khi đó sửa thẳng câu gợi ý trong game. */
+  var NUM = "\\d+(?:[.,]\\d+)*";
+  var END = "(?![\\dA-Za-zÀ-ỹα-ωπ·×/*^√²³⁰¹⁴⁵⁶⁷⁸⁹⁻(]|[.,]\\d)(?!\\s*[·×/*^])";
+  var CALC = /[·×\/√²³⁻*^+−]|\d\s*:\s*\d|\d[A-Za-zα-ωπ]/;
+  function maskResults(t) {
+    if (!t) return t;
+    t = String(t);
+    /* "<phép tính> = 333 N" → "<phép tính> = ? N" (chỉ khi vế ngay bên trái là một phép tính) */
+    t = t.replace(new RegExp("(=|≈)(\\s*)(" + NUM + ")" + END, "g"), function (m, op, sp, n, off, str) {
+      var left = str.slice(0, off), cut = -1, re = /[=≈≤≥<>⇒;]|[.,]\s/g, x;
+      while ((x = re.exec(left))) cut = x.index + x[0].length;
+      /* bỏ thẻ HTML và đơn vị dạng m/s, km/h, J/K để không nhầm là phép chia; "= 0" của phương trình thì giữ */
+      left = left.slice(Math.max(cut, 0)).replace(/<[^>]*>/g, "").replace(/(\d\s+)[A-Za-zμ°²³]+\/[A-Za-z]+/g, "$1");
+      return n !== "0" && /\d/.test(left) && CALC.test(left) ? op + sp + "?" : m;
+    });
+    /* "⇒ U ≈ 3.078 V", "⇒ ΣP ≤ 150 W" */
+    t = t.replace(new RegExp("(⇒\\s*[^\\s=≈≤≥<>]+\\s*(?:=|≈|≤|≥|<|>)\\s*)(" + NUM + ")" + END, "g"), "$1?");
+    /* "⇒ 34 ≤ n ≤ 40" */
+    t = t.replace(new RegExp("(⇒\\s*)" + NUM + "(\\s*[≤<]\\s*[^\\s≤<]+\\s*[≤<]\\s*)" + NUM + END, "g"), "$1?$2?");
+    /* "n nhỏ nhất là 4" */
+    t = t.replace(new RegExp("((?:nhỏ|lớn) nhất là\\s*)" + NUM, "g"), "$1?");
+    return t;
+  }
+  window.__hdlgMaskResults = maskResults;
+
   /* Trích xuất thông tin đầy đủ của chặng hiện tại */
   function extractStageGuide() {
     var GM = G("GM"), S = G("S"), KDc = G("KDc"), KD = G("KD"), PP = G("PP");
@@ -139,13 +165,13 @@
       if (GM && typeof GM.hintTexts === "function") hts = GM.hintTexts();
       else {
         var htFn = G("hintTexts");
-        if (typeof htFn === "function") hts = htFn();
+        if (typeof htFn === "function") { hts = htFn(); if (Array.isArray(hts) && hts[0]) hts = [maskResults(hts[0])]; }
       }
       if (Array.isArray(hts) && hts[0]) hint1Text = cleanHtml(hts[0]);
-      else if (kd && typeof kd.hint1 === "function") hint1Text = cleanHtml(kd.hint1(c));
+      else if (kd && typeof kd.hint1 === "function") hint1Text = cleanHtml(maskResults(kd.hint1(c)));
       else if (kd && typeof kd.hints === "function") {
         var kh = kd.hints(c);
-        if (Array.isArray(kh) && kh[0]) hint1Text = cleanHtml(kh[0]);
+        if (Array.isArray(kh) && kh[0]) hint1Text = cleanHtml(maskResults(kh[0]));
       }
     } catch (e) {}
 
@@ -383,6 +409,14 @@
         var origIS = GM.introStory;
         GM.introStory = function () {
           return enrichIntroStoryHtml(origIS.apply(this, arguments));
+        };
+      }
+      if (typeof GM.hintTexts === "function") {
+        var origHT = GM.hintTexts;
+        GM.hintTexts = function () {
+          var a = origHT.apply(this, arguments);
+          if (Array.isArray(a) && a[0]) { a = a.slice(); a[0] = maskResults(a[0]); }
+          return a;
         };
       }
       GM.__params = true;
