@@ -282,6 +282,69 @@ b{font-weight:700}
 @media (max-width:820px) and (max-height:520px){#stage{flex-basis:60%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* ---------- nâng cấp giao diện toàn diện (Modern Scientific Glass UI) ---------- */
+body{background:radial-gradient(1100px 560px at 12% -12%,rgba(56,189,248,.14),transparent 62%),radial-gradient(900px 520px at 96% -8%,rgba(52,211,153,.11),transparent 58%),radial-gradient(700px 420px at 50% 110%,rgba(139,92,246,.09),transparent 60%),#070d1a}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.55)}
+.topbar{background:linear-gradient(180deg,rgba(10,17,34,.96),rgba(8,14,28,.88));border-bottom:1px solid rgba(148,163,184,.16);box-shadow:0 6px 28px rgba(0,0,0,.38)}
+.back-btn,.hb2{background:rgba(22,33,58,.82);border-color:rgba(148,163,184,.2);transition:background .16s,border-color .16s,transform .12s}
+.back-btn:hover,.hb2:hover{background:rgba(34,50,84,.95);border-color:rgba(56,189,248,.55);transform:translateY(-1px)}
+.brand-title{background:linear-gradient(90deg,#f0f9ff,#7dd3fc 52%,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.7px}
+.tabs{background:rgba(15,24,44,.9);border-color:rgba(148,163,184,.2);padding:4px;border-radius:13px}
+.tab{transition:background .16s,color .16s,box-shadow .16s}
+.tab.active{background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(16,185,129,.2));color:#f0f9ff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.55),0 2px 10px rgba(14,165,233,.2)}
+.star-chip{background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(245,158,11,.1));border-color:rgba(251,191,36,.5);box-shadow:0 2px 12px rgba(251,191,36,.14);transition:transform .14s,box-shadow .14s}
+.star-chip:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(251,191,36,.26)}
+.panel{background:linear-gradient(180deg,rgba(18,28,50,.9),rgba(12,20,38,.94));border:1px solid rgba(148,163,184,.16);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(10px)}
+.ph{padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,.1);margin:-2px 0 10px}
+.ph h2{font-size:14px;letter-spacing:.3px;color:#f1f5f9}
+.ctabs{background:rgba(9,15,30,.72);padding:4px;border-radius:11px;border:1px solid rgba(148,163,184,.14)}
+.ct{border-color:transparent;background:transparent;border-radius:8px;transition:background .15s,color .15s,border-color .15s}
+.ct:hover{background:rgba(30,45,78,.65);color:#e2e8f0}
+.ct.on{background:linear-gradient(135deg,rgba(14,165,233,.26),rgba(56,189,248,.14));border-color:rgba(56,189,248,.55);color:#f0f9ff;box-shadow:0 2px 8px rgba(14,165,233,.18)}
+.search{background:rgba(7,13,26,.85);border:1px solid rgba(148,163,184,.22);border-radius:11px;color:#f8fafc;transition:border-color .16s,box-shadow .16s}
+.search:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+.eqb{background:linear-gradient(180deg,rgba(28,41,70,.85),rgba(20,31,55,.92));border:1px solid rgba(148,163,184,.16);border-radius:12px;transition:transform .14s,border-color .15s,background .15s,box-shadow .15s}
+.eqb:hover{background:linear-gradient(180deg,rgba(36,54,90,.95),rgba(26,40,70,.95));border-color:rgba(56,189,248,.52);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.26)}
+.rg{border-radius:11px;transition:background .14s,border-color .14s,transform .12s;margin-bottom:2px}
+.rg:hover{background:rgba(30,46,78,.72);border-color:rgba(148,163,184,.2)}
+.rg.on{background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(245,158,11,.08));border-color:rgba(251,191,36,.65);box-shadow:0 4px 14px rgba(251,191,36,.14)}
+.st{background:rgba(10,18,35,.72);border:1px solid rgba(148,163,184,.14);border-radius:11px;padding:8px 10px}
+.st b{font-variant-numeric:tabular-nums;color:#f8fafc;margin-top:2px}
+.phrow{background:rgba(10,18,35,.72);border:1px solid rgba(148,163,184,.14);border-radius:11px;padding:9px 10px}
+.ab{background:linear-gradient(180deg,rgba(27,40,68,.9),rgba(19,30,54,.95));border:1px solid rgba(148,163,184,.18);border-radius:11px;transition:transform .12s,border-color .15s,background .15s}
+.ab:hover{background:rgba(38,56,94,.95);border-color:rgba(56,189,248,.55);transform:translateY(-1px)}
+.obs{background:linear-gradient(180deg,rgba(24,36,62,.88),rgba(17,27,49,.92));border:1px solid rgba(148,163,184,.14);border-left:3.5px solid #38bdf8;border-radius:12px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.obs.fresh{border-left-color:#fbbf24;box-shadow:0 4px 16px rgba(251,191,36,.12),inset 0 0 0 1px rgba(251,191,36,.22)}
+.eq{background:rgba(7,13,26,.88);border:1px solid rgba(56,189,248,.24);border-radius:9px;padding:7px 10px;color:#7dd3fc;font-weight:700}
+.viewbtns button{border-radius:12px;border:1px solid rgba(148,163,184,.28);background:rgba(10,17,34,.78);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .15s,border-color .15s,transform .12s}
+.viewbtns button:hover{background:rgba(28,46,82,.94);border-color:#38bdf8;transform:scale(1.05)}
+#stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 16px 44px rgba(0,0,0,.44)}
+.demo-wrap{position:relative}
+.demo-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:225px;padding:6px;border-radius:12px;background:rgba(12,20,38,.96);border:1px solid rgba(56,189,248,.38);box-shadow:0 14px 36px rgba(0,0,0,.55);backdrop-filter:blur(12px);z-index:60}
+.demo-menu.on{display:flex;flex-direction:column;gap:3px}
+.demo-menu .demobtn{width:100%;justify-content:flex-start;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:9px;border:1px solid transparent;background:transparent;color:#e2e8f0;font-size:13px;font-weight:700;text-align:left;transition:background .14s,border-color .14s}
+.demo-menu .demobtn:hover{background:rgba(30,54,92,.85);border-color:rgba(56,189,248,.45);color:#fff}
+.demo-menu .demobtn.active{background:rgba(14,165,233,.24);border-color:#38bdf8;color:#fff}
+#rxSpotlight{position:absolute;left:14px;bottom:14px;z-index:18;max-width:min(460px,calc(100% - 28px));padding:13px 16px;border-radius:15px;background:rgba(9,16,33,.88);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,.52);box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 28px rgba(56,189,248,.18);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#rxSpotlight.on{opacity:1;transform:none;pointer-events:auto}
+#rxSpotlight .rxh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+#rxSpotlight .rxb{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px;border-radius:999px;background:rgba(52,211,153,.18);color:#6ee7b7;border:1px solid rgba(52,211,153,.42)}
+#rxSpotlight .rxv{font-size:12px;color:#94a3b8;font-weight:600}
+#rxSpotlight .rxx{margin-left:auto;border:0;background:rgba(255,255,255,.08);color:#cbd5e1;width:24px;height:24px;border-radius:7px;font-size:15px;line-height:1}
+#rxSpotlight .rxx:hover{background:rgba(255,255,255,.18);color:#fff}
+#rxSpotlight .rxt{font-size:14px;font-weight:700;color:#f8fafc;line-height:1.4}
+#rxSpotlight .rxe{margin-top:7px;padding:7px 11px;border-radius:9px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.36);color:#7dd3fc;font-family:"Segoe UI",system-ui,sans-serif;font-weight:800;font-size:14.5px;letter-spacing:.2px}
+#rxSpotlight .rxm{margin-top:4px;font-size:12.5px;color:#cbd5e1}
+body.poster-mode .app{grid-template-columns:1fr;padding:8px}
+body.poster-mode #pCab,body.poster-mode #side{display:none!important}
+.hb2.on{background:rgba(56,189,248,.24);border-color:#38bdf8;color:#e0f2fe}
+.phbar{height:10px!important;border-radius:999px!important;background:linear-gradient(90deg,#ef4444 0%,#f97316 14%,#facc15 28%,#84cc16 42%,#22c55e 50%,#14b8a6 62%,#3b82f6 78%,#7c3aed 100%)!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.phbar i{width:4px!important;height:16px!important;top:-3px!important;background:#fff!important;border-radius:3px!important;box-shadow:0 0 0 2px rgba(11,18,34,.9),0 2px 6px rgba(0,0,0,.6)!important}
+@media (max-width:960px){#rxSpotlight{bottom:64px;left:8px;right:8px;max-width:none}}
+
 </style>
 </head>
 <body data-tab="bench">
@@ -296,6 +359,18 @@ b{font-weight:700}
     <button class="tab" type="button" data-m="lesson">📋<span> Theo bài</span></button>
   </nav>
   <div class="hacts">
+    <div class="demo-wrap">
+      <button class="hb2" type="button" data-act="demos" title="Thí nghiệm mẫu nhanh">✨</button>
+      <div class="demo-menu" id="demoMenu">
+        <button class="demobtn" type="button" data-demo="rain">✨ Mưa vàng PbI₂</button>
+        <button class="demobtn" type="button" data-demo="cuoh2">💙 Kết tủa Cu(OH)₂ &amp; Fe(OH)₃</button>
+        <button class="demobtn" type="button" data-demo="na">🔥 Natri + Nước + PP</button>
+        <button class="demobtn" type="button" data-demo="volcano">🌋 Núi lửa Cr₂O₃</button>
+        <button class="demobtn" type="button" data-demo="foam">🫧 Kem đánh răng voi</button>
+      </div>
+    </div>
+    <button class="hb2" type="button" data-act="poster" title="Chế độ trình diễn / Chụp Poster">🎬</button>
+    <button class="hb2" type="button" data-act="snap" title="Chụp ảnh 3D (PNG)">📸</button>
     <button class="hb2" type="button" data-act="reset" title="Làm lại">🔄</button>
     <button class="hb2" type="button" data-act="clear" title="Dọn bàn">🧹</button>
     <button class="hb2" type="button" data-act="custom" title="Tạo hóa chất mới">➕</button>
@@ -305,6 +380,8 @@ b{font-weight:700}
   <button class="hb2 more" type="button" data-act="menu" aria-label="Thêm">⋯</button>
   <button class="star-chip" id="starChip" type="button" title="Sao của bạn">⭐ <b id="starCount">0</b></button>
   <div class="hmenu" id="hmenu">
+    <button type="button" data-act="poster">🎬 Chế độ trình diễn / Poster</button>
+    <button type="button" data-act="snap">📸 Chụp ảnh 3D (PNG)</button>
     <button type="button" data-act="reset">🔄 Làm lại</button>
     <button type="button" data-act="clear">🧹 Dọn bàn</button>
     <button type="button" data-act="lessons">📋 Chọn bài thí nghiệm</button>
@@ -325,6 +402,7 @@ b{font-weight:700}
   <main id="stage">
     <canvas id="bench3d" aria-label="Bàn thí nghiệm 3D"></canvas>
     <div id="labels"></div>
+    <div id="rxSpotlight" aria-live="polite"></div>
     <div class="viewbtns">
       <button type="button" data-v="home" title="Tổng quan">🎯</button>
       <button type="button" data-v="top" title="Nhìn từ trên">⬇️</button>
@@ -1269,7 +1347,7 @@ const LESSONS = (() => {
    ===================================================================== */
 const G3 = (() => {
   let T = null, renderer = null, camera = null, canvas = null, env = null, W = 800, H = 560, loading = null;
-  const cam = { tx: 0, ty: 8, tz: 0, dist: 90, yaw: 0, pitch: 0.55 }, goal = { ...cam }, vel = { yaw: 0, pitch: 0 };
+  const cam = { tx: 0, ty: 9, tz: 0, dist: 68, yaw: 0, pitch: 0.44 }, goal = { ...cam }, vel = { yaw: 0, pitch: 0 };
   let lim = { min: 18, max: 220 }, dpr = 1, dprMax = 2, ft = 16, ftN = 0, lastAdj = 0;
   const api = { ok: false, T: null, mats: {}, get camera() { return camera; }, get renderer() { return renderer; }, get W() { return W; }, get H() { return H; }, get cam() { return cam; }, get goal() { return goal; } };
   const isPhone = () => Math.min(innerWidth, innerHeight) < 620;
@@ -1278,7 +1356,7 @@ const G3 = (() => {
     if (api.ok) return Promise.resolve(true);
     if (loading) return loading;
     loading = (async () => {
-      const urls = ["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"];
+      const urls = ["/assets/vendor/three.module.min.js", "./assets/vendor/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"];
       for (const u of urls) { try { T = await import(u); break; } catch (e) { console.warn("three", e); } }
       if (!T) return false;
       try { init(); api.ok = true; } catch (e) { console.warn(e); api.ok = false; }
@@ -1292,11 +1370,11 @@ const G3 = (() => {
     canvas = document.getElementById("bench3d");
     const probe = document.createElement("canvas");
     if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw new Error("no webgl");
-    renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", alpha: false });
+    renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", alpha: false, preserveDrawingBuffer: true });
     dprMax = Math.min(isPhone() ? 2 : 2, window.devicePixelRatio || 1); dpr = Math.min(dprMax, isPhone() ? 1.5 : 2);
     renderer.setPixelRatio(dpr);
     renderer.outputColorSpace = T.SRGBColorSpace;
-    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.16;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.localClippingEnabled = true;
     camera = new T.PerspectiveCamera(38, 1.4, 0.5, 3000);
@@ -1365,26 +1443,34 @@ const G3 = (() => {
     // bảng
     const bt = api.canvasTex(1024, 300, (g, w, h) => {
       g.fillStyle = "#173027"; g.fillRect(0, 0, w, h); g.fillStyle = "rgba(255,255,255,.035)"; for (let i = 0; i < 40; i++) g.fillRect(Math.random() * w, Math.random() * h, 140, 2);
-      g.fillStyle = "rgba(240,253,244,.85)"; g.font = "bold 58px Segoe UI, system-ui, sans-serif"; g.textAlign = "center"; g.fillText("PHÒNG THÍ NGHIỆM HÓA HỌC", w / 2, 96);
-      g.font = "40px Segoe UI, system-ui, sans-serif"; g.fillStyle = "rgba(240,253,244,.6)"; g.fillText("An toàn là trên hết · Đeo kính & găng tay", w / 2, 170); g.fillText("Không ngửi trực tiếp · Không nếm hóa chất", w / 2, 230);
+      g.fillStyle = "rgba(240,253,244,.9)"; g.font = "bold 54px Segoe UI, system-ui, sans-serif"; g.textAlign = "center"; g.fillText("PHÒNG THÍ NGHIỆM HÓA HỌC 3D · CHÂN TRI", w / 2, 96);
+      g.font = "38px Segoe UI, system-ui, sans-serif"; g.fillStyle = "rgba(186,230,253,.72)"; g.fillText("Quan sát trực quan · Đúng bản chất ion & phương trình", w / 2, 170); g.fillText("An toàn là trên hết · Đeo kính & găng tay khi thực hành thật", w / 2, 230);
     });
     const board = new T.Mesh(new T.PlaneGeometry(200, 58), new T.MeshStandardMaterial({ map: bt, roughness: 0.95 })); board.position.set(0, 150, wz + 0.5); scene.add(board);
     const fr = api.box(206, 64, 1, api.plastic(0x8b6b45, 0.7), 0, 150, wz - 0.3, { cast: false }); scene.add(fr);
-    // đèn
-    scene.add(new T.HemisphereLight(0xcfdcff, 0x1a1f2b, 0.6));
-    const dl = new T.DirectionalLight(0xfff3e2, 2.2); dl.position.set(60, 160, 90); dl.castShadow = true;
+    // đèn (cân bằng tương phản cao trên mặt bàn epoxy tối màu)
+    scene.add(new T.HemisphereLight(0xcfdcff, 0x0f172a, 0.55));
+    const dl = new T.DirectionalLight(0xfff5e8, 1.65); dl.position.set(55, 150, 85); dl.castShadow = true;
     const sc = dl.shadow.camera; sc.left = -90; sc.right = 90; sc.top = 70; sc.bottom = -70; sc.near = 20; sc.far = 400;
     const sm = isPhone() ? 1024 : 2048; dl.shadow.mapSize.set(sm, sm); dl.shadow.bias = -0.0004; dl.shadow.normalBias = 0.35; scene.add(dl); scene.add(dl.target);
-    const fill = new T.DirectionalLight(0x9cc8ff, 0.5); fill.position.set(-120, 80, -30); scene.add(fill);
-    const rim = new T.DirectionalLight(0xffffff, 0.35); rim.position.set(0, 60, -150); scene.add(rim);
+    const fill = new T.DirectionalLight(0x7dd3fc, 0.55); fill.position.set(-120, 75, -20); scene.add(fill);
+    const rim = new T.DirectionalLight(0xffffff, 0.65); rim.position.set(0, 55, -140); scene.add(rim);
     return { dl };
   };
   api.table = (scene, w, d) => {
     const g = new T.Group();
-    const tt = api.canvasTex(512, 512, (c, s) => { c.fillStyle = "#e7e9ee"; c.fillRect(0, 0, s, s); for (let i = 0; i < 3000; i++) { c.fillStyle = `rgba(0,0,0,${Math.random() * 0.03})`; c.fillRect(Math.random() * s, Math.random() * s, 2, 2); } });
+    const tt = api.canvasTex(512, 512, (c, s) => {
+      c.fillStyle = "#232f42"; c.fillRect(0, 0, s, s);
+      for (let i = 0; i < 3600; i++) {
+        c.fillStyle = i % 2 ? `rgba(255,255,255,${Math.random() * 0.022})` : `rgba(0,0,0,${Math.random() * 0.06})`;
+        c.fillRect(Math.random() * s, Math.random() * s, 2, 2);
+      }
+      c.strokeStyle = "rgba(148,180,220,.06)"; c.lineWidth = 1;
+      for (let k = 0; k <= s; k += 64) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k, s); c.stroke(); c.beginPath(); c.moveTo(0, k); c.lineTo(s, k); c.stroke(); }
+    });
     tt.wrapS = tt.wrapT = T.RepeatWrapping; tt.repeat.set(3, 1.5);
-    const top = api.box(w, 3, d, new T.MeshStandardMaterial({ map: tt, roughness: 0.55, metalness: 0.02 }), 0, -1.5, 0, { recv: true, cast: false }); top.receiveShadow = true; g.add(top);
-    g.add(api.box(w + 0.8, 1, d + 0.8, api.plastic(0x475569, 0.45), 0, -3.4, 0, { cast: false }));
+    const top = api.box(w, 3, d, new T.MeshStandardMaterial({ map: tt, roughness: 0.64, metalness: 0.08 }), 0, -1.5, 0, { recv: true, cast: false }); top.receiveShadow = true; g.add(top);
+    g.add(api.box(w + 0.8, 1, d + 0.8, api.plastic(0x1e293b, 0.45), 0, -3.4, 0, { cast: false }));
     const cab = api.plastic(0x334155, 0.6);
     g.add(api.box(w * 0.34, 70, d - 6, cab, -w * 0.31, -39, 0)); g.add(api.box(w * 0.34, 70, d - 6, cab, w * 0.31, -39, 0));
     const hM = api.mats.chrome;
@@ -1553,7 +1639,7 @@ const MD = (() => {
     // chất rắn
     const solids = new T.Group(); tilt.add(solids);
     // hạt lơ lửng
-    const susp = new T.InstancedMesh(new T.OctahedronGeometry(0.11, 0), G.own(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.75 })), 90); susp.count = 0; susp.renderOrder = 3; susp.frustumCulled = false; tilt.add(susp);
+    const susp = new T.InstancedMesh(new T.OctahedronGeometry(0.17, 0), G.own(new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, emissive: 0x111827, emissiveIntensity: 0.25 })), 140); susp.count = 0; susp.renderOrder = 3; susp.frustumCulled = false; tilt.add(susp);
     const sel = selRing(p.foot); root.add(sel);
     return { root, tilt, p, pl, mF, mB, surf, sM, yF, yB, lF, lB, layF, layB, ppt, pM, gas, gM, mir, mirM, lid, solids, susp, sel, level: 0, slosh: { x: 0, z: 0, vx: 0, vz: 0 }, solidKey: "", suspSeed: [], mirTop: 0 };
   }
@@ -1608,24 +1694,24 @@ const MD = (() => {
       const ph = E.pH(c); o.ph = ph;
       const col = E.color(c, ph); o.col = col;
       const cc = new T.Color().setRGB(col.rgb[0], col.rgb[1], col.rgb[2], T.SRGBColorSpace);
-      v.mF.color.copy(cc); v.mB.color.copy(cc).multiplyScalar(0.92);
-      v.mF.opacity = Math.max(0.3, col.op * 0.85 + 0.06); v.mB.opacity = Math.max(0.28, col.op * 0.95);
-      v.sM.color.copy(cc).lerp(_w, 0.12); v.sM.opacity = Math.min(0.92, Math.max(0.42, col.op * 0.9 + 0.22));
+      v.mF.color.copy(cc); v.mB.color.copy(cc).multiplyScalar(0.9);
+      v.mF.opacity = Math.min(0.95, Math.max(0.36, col.op * 0.96 + 0.1)); v.mB.opacity = Math.min(0.96, Math.max(0.34, col.op * 1.04));
+      v.sM.color.copy(cc).lerp(_w, 0.16); v.sM.opacity = Math.min(0.96, Math.max(0.48, col.op * 0.95 + 0.28));
       if (lw > 0.05) { const oil = (c.aq.Oil || 0) > (c.aq.Ester || 0) / 10; v.yF.color.set(oil ? 0xf2c443 : 0xeef6ff); v.yB.color.set(oil ? 0xe8b830 : 0xe2ecf8); v.yF.opacity = oil ? 0.6 : 0.3; v.yB.opacity = oil ? 0.55 : 0.25; }
       // khí màu trong bình
       const gf = E.gasFrac(c); let gc = [0, 0, 0], ga = 0;
       for (const g in gf) { const d = D.GAS[g]; if (!d || !d[1]) continue; const a = gf[g] * d[1]; const rgb = E.rgb(d[0]); gc = gc.map((x, i) => x + rgb[i] * a); ga += a; }
-      v.gas.visible = ga > 0.02; if (ga > 0.02) { v.gM.color.setRGB(gc[0] / ga, gc[1] / ga, gc[2] / ga, T.SRGBColorSpace); v.gM.opacity = Math.min(0.75, ga * 0.9); }
+      v.gas.visible = ga > 0.02; if (ga > 0.02) { v.gM.color.setRGB(gc[0] / ga, gc[1] / ga, gc[2] / ga, T.SRGBColorSpace); v.gM.opacity = Math.min(0.84, ga * 1.1); }
       // kết tủa lắng
       const st = E.settledColor(c);
-      if (st && st.n > 0.002 && V > 0.05) { v.ppt.visible = true; v.pM.color.setRGB(st.rgb[0], st.rgb[1], st.rgb[2], T.SRGBColorSpace); o.pptV = Math.min(V * 0.35, 0.05 + st.n * 0.22); }
+      if (st && st.n > 0.002 && V > 0.05) { v.ppt.visible = true; v.pM.color.setRGB(st.rgb[0], st.rgb[1], st.rgb[2], T.SRGBColorSpace); v.pM.emissive && v.pM.emissive.setRGB(st.rgb[0] * 0.18, st.rgb[1] * 0.18, st.rgb[2] * 0.18, T.SRGBColorSpace); o.pptV = Math.min(V * 0.42, 0.14 + st.n * 0.32); }
       else { v.ppt.visible = false; o.pptV = 0; }
       // gương bạc
       if (c.mirror > 0.001) { v.mir.visible = true; v.mirM.opacity = Math.min(0.96, c.mirror * 3); }
       else v.mir.visible = false;
       // hạt lơ lửng
       let sus = 0, scol = null; for (const sp in c.sol) { const d = D.SOL[sp]; if (d && d[2] === "ppt" && c.sol[sp].s > 0.02) { const q = c.sol[sp].n * c.sol[sp].s; if (q > sus) { sus = q; scol = d[0]; } } }
-      o.susN = vis ? Math.min(90, Math.round(sus * 130)) : 0; if (scol != null) v.susp.material.color.set(scol);
+      o.susN = vis ? Math.min(140, Math.round(sus * 200)) : 0; if (scol != null) { v.susp.material.color.set(scol); v.susp.material.emissive && v.susp.material.emissive.set(scol).multiplyScalar(0.22); }
       // vật rắn
       solidsVisual(o);
     }
@@ -1917,11 +2003,11 @@ const FX = (() => {
     T = G3.T; G = G3; scene = sc;
     M = new T.Matrix4(); Q = new T.Quaternion(); S = new T.Vector3(); V3 = new T.Vector3(); V3b = new T.Vector3();
     smoke = points(420, false); spark = points(380, true);
-    bub = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.02, metalness: 0.1, envMapIntensity: 2.4, depthWrite: false }), BMAX);
+    bub = new T.InstancedMesh(new T.SphereGeometry(1, 8, 6), new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbae6fd, emissiveIntensity: 0.7, transparent: true, opacity: 0.92, roughness: 0.02, metalness: 0.08, envMapIntensity: 2.6, depthWrite: false }), BMAX);
     bub.count = 0; bub.frustumCulled = false; bub.renderOrder = 4; scene.add(bub);
-    drops = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, roughness: 0.05 }), 80);
+    drops = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.82, roughness: 0.05 }), 80);
     drops.count = 0; drops.frustumCulled = false; drops.renderOrder = 4; drops.instanceColor = new T.InstancedBufferAttribute(new Float32Array(80 * 3), 3); scene.add(drops);
-    glit = new T.InstancedMesh(new T.PlaneGeometry(0.22, 0.22), new T.MeshStandardMaterial({ color: 0xffcf1a, metalness: 1, roughness: 0.2, side: T.DoubleSide, emissive: 0x6b4a00, emissiveIntensity: 0.4 }), 220);
+    glit = new T.InstancedMesh(new T.PlaneGeometry(0.36, 0.36), new T.MeshStandardMaterial({ color: 0xffd700, metalness: 1, roughness: 0.15, side: T.DoubleSide, emissive: 0xb45309, emissiveIntensity: 0.85 }), 260);
     glit.count = 0; glit.frustumCulled = false; glit.renderOrder = 4; scene.add(glit);
     foam = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.5 }), 260);
     foam.count = 0; foam.frustumCulled = false; foam.castShadow = true; foam.instanceColor = new T.InstancedBufferAttribute(new Float32Array(260 * 3), 3); scene.add(foam);
@@ -1941,13 +2027,13 @@ const FX = (() => {
       else if (src === "solid" && o.v.solids.children.length) { const a = Math.random() * 6.28, r = Math.random() * rb * 0.6; x = Math.cos(a) * r; z = Math.sin(a) * r; y = 0.25 + Math.random() * Math.min(2.5, p.top * 0.2); }
       else if (typeof src === "object") { x = src.x + (Math.random() - 0.5) * 0.3; y = src.y; z = src.z + (Math.random() - 0.5) * 0.3; }
       else { const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * rb; x = Math.cos(a) * r; z = Math.sin(a) * r; y = 0.15; }
-      const rr = (src === "boil" ? 0.12 + Math.random() * 0.22 : 0.04 + Math.random() * 0.08) * size * Math.min(1.2, p.mouth / 1.2 + 0.4);
-      B.push({ o, x, y, z, r: rr, vy: 2.5 + Math.random() * 2.5 + rr * 8, ph: Math.random() * 6, life: 0 });
+      const rr = (src === "boil" ? 0.18 + Math.random() * 0.28 : 0.075 + Math.random() * 0.12) * size * Math.min(1.35, p.mouth / 1.1 + 0.45);
+      B.push({ o, x, y, z, r: rr, vy: 2.8 + Math.random() * 2.8 + rr * 8, ph: Math.random() * 6, life: 0 });
     }
   };
   api.clearFor = o => { B = B.filter(b => b.o !== o); GL = GL.filter(b => b.o !== o); };
   api.drop = (x, y, z, vy, color, r, floorY, done) => { if (DR.length >= 80) DR.shift(); DR.push({ x, y, z, vy, color: new T.Color(color), r, floorY, done }); };
-  api.glitter = (o, n) => { const p = o.v.p; for (let i = 0; i < n; i++) { if (GL.length >= 220) GL.shift(); const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * p.r(2) * 0.8; GL.push({ o, x: Math.cos(a) * r, y: Math.max(0.5, (o.v.levelH || 3) * (0.6 + Math.random() * 0.4)), z: Math.sin(a) * r, rx: Math.random() * 6, ry: Math.random() * 6, vr: 2 + Math.random() * 4, life: 0, max: 6 + Math.random() * 6 }); } };
+  api.glitter = (o, n) => { const p = o.v.p; for (let i = 0; i < n; i++) { if (GL.length >= 260) GL.shift(); const a = Math.random() * 6.28, r = Math.sqrt(Math.random()) * p.r(2) * 0.82; GL.push({ o, x: Math.cos(a) * r, y: Math.max(0.5, (o.v.levelH || 3) * (0.6 + Math.random() * 0.4)), z: Math.sin(a) * r, rx: Math.random() * 6, ry: Math.random() * 6, vr: 2 + Math.random() * 4, life: 0, max: 6 + Math.random() * 6 }); } };
   api.foam = (x, y, z, n, color = 0xfffaf0, spread = 1) => { for (let i = 0; i < n; i++) { if (FO.length >= 260) FO.shift(); const a = Math.random() * 6.28, s = (0.6 + Math.random() * 1.6) * spread; FO.push({ x: x + Math.cos(a) * 0.3, y, z: z + Math.sin(a) * 0.3, vx: Math.cos(a) * s, vy: 7 + Math.random() * 6, vz: Math.sin(a) * s, r: 0.45 + Math.random() * 0.55, life: 0, max: 25 + Math.random() * 8, col: new T.Color(color), stuck: false }); } };
   api.clearFoam = () => { FO = []; };
   api.stream = (on, a, b, r, color, op) => {
@@ -2214,12 +2300,12 @@ const Lab = (() => {
   function emit(o, dt, t) {
     const c = o.c, q = c.fxq; o.acc = o.acc || {};
     const A = o.acc, add = (k, v) => { A[k] = (A[k] || 0) + v; const n = Math.floor(A[k]); A[k] -= n; return n; };
-    if (c.V > 0.2 && q.gas) { const n = add("b", q.gas * (o.type === "test_tube" ? 70 : 45)); if (n) FX.bubbles(o, Math.min(30, n), q.fizz || q.na ? "solid" : "bottom"); }
-    else if (q.gas && c.V <= 0.2) { const n = add("dp", q.gas * 30); const m = L.mouthW(o); for (let i = 0; i < Math.min(6, n); i++) FX.smoke({ x: m.x, y: m.y - 2, z: m.z, vy: 3, vx: (Math.random() - .5), vz: (Math.random() - .5), r: 0.95, g: 0.95, b: 0.97, a: 0.25, s: 1.4, grow: 2, max: 1.8 }); }
-    if (q.bubIn) { const n = add("ti", q.bubIn * 40); if (n) FX.bubbles(o, Math.min(24, n), "tube", 1.4); }
-    if (c.boil > 0.3) { const n = add("bo", dt * 26); if (n) FX.bubbles(o, n, "boil"); const m = L.mouthW(o); if (add("st", dt * 7)) FX.smoke({ x: m.x + (Math.random() - .5) * o.v.p.mouth, y: m.y + 0.3, z: m.z + (Math.random() - .5) * o.v.p.mouth, vx: (Math.random() - .5) * 1.5, vy: 4 + Math.random() * 2, vz: (Math.random() - .5) * 1.5, r: 1, g: 1, b: 1, a: 0.35, s: 2, grow: 2.5, max: 2.4, drag: 0.4 }); }
+    if (c.V > 0.2 && q.gas) { const n = add("b", q.gas * (o.type === "test_tube" ? 110 : 75)); if (n) FX.bubbles(o, Math.min(42, n), q.fizz || q.na ? "solid" : "bottom", 1.25); }
+    else if (q.gas && c.V <= 0.2) { const n = add("dp", q.gas * 38); const m = L.mouthW(o); for (let i = 0; i < Math.min(8, n); i++) FX.smoke({ x: m.x, y: m.y - 2, z: m.z, vy: 3.4, vx: (Math.random() - .5), vz: (Math.random() - .5), r: 0.95, g: 0.95, b: 0.97, a: 0.4, s: 2.0, grow: 2.4, max: 2.0 }); }
+    if (q.bubIn) { const n = add("ti", q.bubIn * 55); if (n) FX.bubbles(o, Math.min(32, n), "tube", 1.55); }
+    if (c.boil > 0.3) { const n = add("bo", dt * 36); if (n) FX.bubbles(o, n, "boil", 1.2); const m = L.mouthW(o); if (add("st", dt * 9)) FX.smoke({ x: m.x + (Math.random() - .5) * o.v.p.mouth, y: m.y + 0.3, z: m.z + (Math.random() - .5) * o.v.p.mouth, vx: (Math.random() - .5) * 1.5, vy: 4.5 + Math.random() * 2, vz: (Math.random() - .5) * 1.5, r: 1, g: 1, b: 1, a: 0.48, s: 2.6, grow: 2.8, max: 2.6, drag: 0.4 }); }
     // khí màu / khói thoát ra miệng
-    for (const g in c.vent) { const d = D.GAS[g]; if (!d || !d[1]) continue; const rate = c.vent[g]; const n = add("v" + g, Math.min(20, rate * 40 * d[1]) * dt * 8); if (n) { const m = L.mouthW(o), col = E.rgb(d[0]); for (let i = 0; i < Math.min(4, n); i++) FX.smoke({ x: m.x + (Math.random() - .5) * o.v.p.mouth, y: m.y + 0.2, z: m.z + (Math.random() - .5) * o.v.p.mouth, vx: (Math.random() - .5) * 1.6, vy: g === "I2" || g === "NO2" || g === "Cl2" ? 1.6 : 3, vz: (Math.random() - .5) * 1.6, r: col[0], g: col[1], b: col[2], a: Math.min(0.55, 0.25 + d[1] * 0.3), s: 2.2, grow: 2.5, max: 3, drag: 0.6 }); } }
+    for (const g in c.vent) { const d = D.GAS[g]; if (!d || !d[1]) continue; const rate = c.vent[g]; const n = add("v" + g, Math.min(26, rate * 55 * d[1]) * dt * 9); if (n) { const m = L.mouthW(o), col = E.rgb(d[0]); for (let i = 0; i < Math.min(6, n); i++) FX.smoke({ x: m.x + (Math.random() - .5) * o.v.p.mouth, y: m.y + 0.2, z: m.z + (Math.random() - .5) * o.v.p.mouth, vx: (Math.random() - .5) * 1.6, vy: g === "I2" || g === "NO2" || g === "Cl2" ? 1.8 : 3.2, vz: (Math.random() - .5) * 1.6, r: col[0], g: col[1], b: col[2], a: Math.min(0.75, 0.38 + d[1] * 0.38), s: 3.1, grow: 3.0, max: 3.4, drag: 0.55 }); } }
     if (q.foam) { const m = L.mouthW(o); if (c.aq.Det) { const n = add("fo", q.foam * 9); if (n) { const col = E.color(c, o.ph).rgb; FX.foam(m.x, m.y, m.z, Math.min(10, n), new T.Color().setRGB(0.75 + col[0] * 0.25, 0.75 + col[1] * 0.25, 0.75 + col[2] * 0.25, T.SRGBColorSpace).getHex(), o.v.p.mouth / 1.3); } if (!o.st.foamT) { o.st.foamT = 1; L.flash(m.x, m.y + 4, m.z, 0xfff3d6, 120, 0.3); } } else { const n = add("fb", q.foam * 50); FX.bubbles(o, Math.min(30, n), "bottom", 1.3); } }
     if (q.golden && c.T > 38 && c.T < 72) { const n = add("gl", q.golden * 160); if (n) FX.glitter(o, Math.min(14, n)); if (c.flags.pbHot && !c.flags.golden_rain) { c.flags.golden_rain = 1; L.onEvents(o, [{ id: "golden_rain", txt: "Tinh thể PbI₂ vàng óng kết tinh lấp lánh như mưa vàng!" }]); } }
     if (q.dryfizz) { const m = L.mouthW(o); if (add("df", q.dryfizz * 40)) { FX.smoke({ x: m.x, y: m.y - 1, z: m.z, vy: 2.5, r: 0.92, g: 0.92, b: 0.95, a: 0.2, s: 1.4, grow: 2, max: 1.6 }); if (Math.random() < 0.2) FX.snd("fizz"); } }
@@ -2848,6 +2934,18 @@ function updateStars() {
     box.prepend(el); while (box.children.length > 60) box.lastChild.remove();
     obsN++;
     if (isMob() && document.body.dataset.tab !== "obs" && !info.note) ping("obs");
+    // Thẻ phản ứng nổi trực tiếp trên sân khấu 3D
+    const sp = $("#rxSpotlight");
+    if (sp && (info.eq || info.txt)) {
+      let sh = `<div class="rxh"><span class="rxb">${info.eq ? "⚡ Phản ứng hóa học" : "✨ Hiện tượng"}</span><span class="rxv">${o ? esc(o.short) : "Bàn thí nghiệm"}</span><button class="rxx" type="button" aria-label="Đóng">×</button></div>`;
+      sh += `<div class="rxt">${info.txt || ""}</div>`;
+      if (info.eq) sh += `<div class="rxe">${info.eq}</div>`;
+      if (info.mol && info.mol !== info.eq) sh += `<div class="rxm">PT phân tử: ${info.mol}</div>`;
+      sp.innerHTML = sh;
+      sp.classList.add("on");
+      const xb = sp.querySelector(".rxx"); if (xb) xb.onclick = () => sp.classList.remove("on");
+      clearTimeout(sp._t); sp._t = setTimeout(() => sp.classList.remove("on"), 15000);
+    }
   };
   function ping(tab) { const b = $(`.mnav [data-tab="${tab}"]`); if (b) { b.classList.remove("ping"); void b.offsetWidth; b.classList.add("ping"); } }
 
@@ -3328,10 +3426,64 @@ function updateStars() {
     document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#modal").classList.contains("on")) closeModal(); else L.setHold(null); } });
     $$(".viewbtns [data-v]").forEach(b => b.onclick = () => ui.view(b.dataset.v));
     $$("#modeTabs .tab").forEach(b => b.onclick = () => { if (b.dataset.m === "lesson") lessonModal(); else if (L.lesson) L.exitLesson(); });
-    const act = { reset: () => L.lesson ? L.startLesson(L.lesson.d.id) : ui.sandboxSetup(), clear: () => { L.clearBench(); L.track("clear"); L.toast("🧹 Đã dọn sạch bàn thí nghiệm."); }, custom: customModal, data: dataModal, lessons: lessonModal,
+    const runDemo = id => {
+      if (L.lesson) L.exitLesson();
+      L.clearBench();
+      $$(".demobtn").forEach(b => b.classList.toggle("active", b.dataset.demo === id));
+      if (id === "rain") {
+        const b = L.spawn("beaker_250", { x: 0, z: 0 });
+        L.addReagent(b, "liq_PbNO3", 30);
+        setTimeout(() => { L.addReagent(b, "liq_KI", 30); L.select(b); ui.view("focus"); }, 450);
+        L.toast("✨ Thí nghiệm Mưa vàng PbI₂ — kết tủa vàng rực!");
+      } else if (id === "cuoh2") {
+        const b1 = L.spawn("beaker_250", { x: -10, z: 0 });
+        const b2 = L.spawn("beaker_250", { x: 10, z: 0 });
+        L.addReagent(b1, "liq_CuSO4", 40);
+        L.addReagent(b2, "liq_FeCl3", 40);
+        setTimeout(() => { L.addReagent(b1, "liq_NaOH", 35); L.addReagent(b2, "liq_NaOH", 35); L.select(b1); ui.view("home"); }, 500);
+        L.toast("💙 So sánh kết tủa xanh lam Cu(OH)₂ & nâu đỏ Fe(OH)₃!");
+      } else if (id === "na") {
+        const b = L.spawn("beaker_250", { x: 0, z: 0 });
+        L.addReagent(b, "liq_H2O", 60);
+        setTimeout(() => L.addReagent(b, "liq_Phenol", 2), 350);
+        setTimeout(() => { L.addReagent(b, "solid_Na", 0.5); L.select(b); ui.view("focus"); }, 850);
+        L.toast("🔥 Natri chạy trên mặt nước, tóe tia lửa và hóa hồng đậm!");
+      } else if (id === "volcano") {
+        const bn = L.spawn("alcohol_burner", { x: 0, z: 0 });
+        const b = L.spawn("beaker_250", { x: 0, z: 0 });
+        L.addReagent(b, "solid_NH42Cr2O7", 5);
+        setTimeout(() => { L.heat(b); bn.st.lit = true; L.select(b); ui.view("focus"); }, 450);
+        L.toast("🌋 Núi lửa hóa học (NH₄)₂Cr₂O₇ phân hủy phun tia lửa & tro xanh!");
+      } else if (id === "foam") {
+        const b = L.spawn("erlenmeyer", { x: 0, z: 0 });
+        L.addReagent(b, "liq_H2O2", 50);
+        setTimeout(() => L.addReagent(b, "liq_Soap", 10), 350);
+        setTimeout(() => { L.addReagent(b, "solid_MnO2", 1); L.select(b); ui.view("home"); }, 800);
+        L.toast("🫧 Kem đánh răng voi — H₂O₂ phân hủy tạo cột bọt khổng lồ!");
+      }
+    };
+    $$(".demobtn").forEach(b => b.addEventListener("click", () => { $("#demoMenu") && $("#demoMenu").classList.remove("on"); runDemo(b.dataset.demo); }));
+    const togglePoster = () => {
+      const on = document.body.classList.toggle("poster-mode");
+      $$('[data-act="poster"]').forEach(b => b.classList.toggle("on", on));
+      setTimeout(() => { window.dispatchEvent(new Event("resize")); }, 60);
+      L.toast(on ? "🎬 Đã bật Chế độ Trình diễn / Chụp Poster (bấm lại để thoát)." : "Đã quay lại giao diện đầy đủ.");
+    };
+    const snapPNG = () => {
+      try {
+        if (G3.renderer && G3.camera && L.scene) G3.renderer.render(L.scene, G3.camera);
+        const cv = $("#bench3d");
+        const a = document.createElement("a");
+        a.download = "chantri-lab-hoa-3d.png";
+        a.href = cv.toDataURL("image/png");
+        a.click();
+        L.toast("📸 Đã lưu ảnh 3D sắc nét (chantri-lab-hoa-3d.png)!", "good");
+      } catch (e) { L.toast("Không chụp được ảnh: " + e.message, "bad"); }
+    };
+    const act = { demos: () => $("#demoMenu") && $("#demoMenu").classList.toggle("on"), poster: togglePoster, snap: snapPNG, reset: () => L.lesson ? L.startLesson(L.lesson.d.id) : ui.sandboxSetup(), clear: () => { L.clearBench(); L.track("clear"); $$(".demobtn").forEach(b => b.classList.remove("active")); L.toast("🧹 Đã dọn sạch bàn thí nghiệm."); }, custom: customModal, data: dataModal, lessons: lessonModal,
       sound: () => { FX.mute(!FX.isMuted()); $$('[data-act="sound"]').forEach(b => b.innerHTML = FX.isMuted() ? "🔇" + (b.dataset.lbl ? `<span>${b.dataset.lbl}</span>` : "") : "🔊" + (b.dataset.lbl ? `<span>${b.dataset.lbl}</span>` : "")); }, menu: () => $("#hmenu").classList.toggle("on") };
     $$("[data-act]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); if (b.closest("#hmenu")) $("#hmenu").classList.remove("on"); act[b.dataset.act] && act[b.dataset.act](); }));
-    document.addEventListener("click", e => { if (!e.target.closest("#hmenu")) $("#hmenu").classList.remove("on"); });
+    document.addEventListener("click", e => { if (!e.target.closest("#hmenu")) $("#hmenu").classList.remove("on"); if (!e.target.closest(".demo-wrap")) $("#demoMenu") && $("#demoMenu").classList.remove("on"); });
     $("#obsClear").onclick = () => { $("#obsList").innerHTML = `<div class="empty">Chưa có hiện tượng nào.</div>`; };
     $$(".mnav [data-tab]").forEach(b => b.onclick = () => goTab(b.dataset.tab));
     $("#backBtn").onclick = () => { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back(); else location.href = "chemistry.html"; };

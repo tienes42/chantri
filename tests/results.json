@@ -1,6 +1,6 @@
 {
   "meta": {
-    "thoi_diem_chay": "2026-11-09T14:05:50.003Z",
+    "thoi_diem_chay": "2026-12-06T07:50:00.176Z",
     "node": "v26.13.0",
     "he_dieu_hanh": "Windows_NT 10.0.26200 (x64)",
     "cpu": "AMD Ryzen 5 2600X Six-Core Processor           ",
@@ -9,24 +9,24 @@
     "tieu_chi": "Đạt khi kết cục trùng khớp và sai lệch tương đối < 0,1 %",
     "tep_nguon": {
       "game_moment_luc_don_bay.html": {
-        "nguon": "public\\games\\game_moment_luc_don_bay.html",
-        "sha256": "f3513f6641c1729b98973c353bb24a39165ca7f08fbce6c905583ad2eb160175"
+        "nguon": "chantri\\public\\games\\game_moment_luc_don_bay.html",
+        "sha256": "93d1275a405766acfdcee4db3b8b9a2403aeaeda79cc147d1341f70ecdf220f1"
       },
       "store_management.js": {
-        "nguon": "public\\games\\store_management.js",
-        "sha256": "08f29f9b7428bd4a216bec158042286ce540071c230cd65c7119535268a5ee68"
+        "nguon": "chantri\\public\\games\\store_management.js",
+        "sha256": "2cafb2ec9fe0433ba73071d5795275d99b1007f3d39f4c1b2ad28991b2dc3ed2"
       },
       "phong_labhoahoc.html": {
-        "nguon": "public\\phong_labhoahoc.html",
-        "sha256": "e38260677b1bb90a1e2b6c069d1a089b4ae649d00cf7533d0e9035c2471b1e7d"
+        "nguon": "chantri\\public\\phong_labhoahoc.html",
+        "sha256": "726e8917b8a57bce7c442961420361e125ab22051585c148e083929062426ef8"
       },
       "simulation.html": {
-        "nguon": "public\\games\\simulation.html",
-        "sha256": "f1a283d08f2d5ab74f65199452259dfff143894459928bdd0f935b0ca9c05e33"
+        "nguon": "chantri\\public\\games\\simulation.html",
+        "sha256": "49fcbc4b0c7faa35fd035f3f4ce154f64206f0f6ca4aea38f233ed1ddb1a0820"
       },
       "game_ohm.html": {
-        "nguon": "public\\games\\game_ohm.html",
-        "sha256": "91a243a90b94cc0d0c9b8d2e043b3597a1dc04e8eaac361d49af6e23d1081668"
+        "nguon": "chantri\\public\\games\\game_ohm.html",
+        "sha256": "77e66f3a33728a7ed60b5553b16d22107136a1beb84da4d4293d09e66cf16496"
       }
     },
     "tong_so_ca": 30,

@@ -262,6 +262,56 @@ body.three .view-bar{display:flex}
 .nb-axes select{width:100%;min-width:0;max-width:100%}
 .panel{min-width:0}
 
+/* ---------- nâng cấp giao diện toàn diện (Modern Scientific Glass UI) ---------- */
+body{background:radial-gradient(1100px 560px at 14% -12%,rgba(56,189,248,.13),transparent 62%),radial-gradient(900px 520px at 94% -10%,rgba(139,92,246,.12),transparent 58%),#070d1a}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.55)}
+.topbar{background:linear-gradient(180deg,rgba(10,17,34,.96),rgba(8,14,28,.88));border-bottom:1px solid rgba(148,163,184,.16);box-shadow:0 6px 28px rgba(0,0,0,.38)}
+.back-btn{background:rgba(22,33,58,.82);border-color:rgba(148,163,184,.22);transition:background .16s,border-color .16s,transform .12s}
+.back-btn:hover{background:rgba(34,50,84,.95);border-color:rgba(56,189,248,.55);transform:translateY(-1px)}
+.brand-title{background:linear-gradient(90deg,#f0f9ff,#38bdf8 52%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.7px}
+.tab{border-radius:11px;transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
+.tab:hover{background:rgba(28,42,72,.78)}
+.tab.active{background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(139,92,246,.22));border-color:rgba(56,189,248,.58);color:#f0f9ff;box-shadow:0 4px 14px rgba(14,165,233,.2)}
+.mode-btn{background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(56,189,248,.12));border-color:rgba(56,189,248,.55);box-shadow:0 2px 12px rgba(14,165,233,.16);transition:transform .14s,background .15s}
+.mode-btn:hover{background:rgba(56,189,248,.3);transform:translateY(-1px)}
+.star-chip{background:linear-gradient(135deg,rgba(251,191,36,.18),rgba(245,158,11,.1));border-color:rgba(251,191,36,.5);box-shadow:0 2px 12px rgba(251,191,36,.14);transition:transform .14s}
+.star-chip:hover{transform:translateY(-1px)}
+.panel{background:linear-gradient(180deg,rgba(18,28,50,.9),rgba(12,20,38,.94));border:1px solid rgba(148,163,184,.16);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(10px)}
+.panel h3{padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,.1);color:#cbd5e1}
+.bench-wrap{border-radius:16px;border:1px solid rgba(56,189,248,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 16px 44px rgba(0,0,0,.44)}
+.bench-title{background:rgba(9,16,33,.78);backdrop-filter:blur(10px);border:1px solid rgba(56,189,248,.35);color:#e0f2fe;padding:5px 12px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.hint-bar{background:rgba(13,22,42,.82);border:1px solid rgba(148,163,184,.16);border-radius:12px}
+.tool{background:linear-gradient(180deg,rgba(28,41,70,.85),rgba(20,31,55,.92));border:1px solid rgba(148,163,184,.16);border-radius:12px;transition:transform .14s,border-color .15s,background .15s,box-shadow .15s}
+.tool:hover{background:linear-gradient(180deg,rgba(36,54,90,.95),rgba(26,40,70,.95));border-color:rgba(56,189,248,.52);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.26)}
+.tool.active{background:linear-gradient(135deg,rgba(14,165,233,.28),rgba(56,189,248,.12));border-color:#38bdf8;box-shadow:0 4px 14px rgba(14,165,233,.22)}
+.btn{border-radius:11px;background:rgba(24,37,65,.88);border-color:rgba(148,163,184,.22);transition:transform .12s,background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{background:rgba(36,54,92,.95);border-color:rgba(56,189,248,.5);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#38bdf8,#0284c7);border-color:#38bdf8;color:#041524;box-shadow:0 4px 16px rgba(14,165,233,.32)}
+.btn.primary:hover{background:linear-gradient(135deg,#7dd3fc,#0ea5e9);box-shadow:0 6px 20px rgba(56,189,248,.42)}
+.readout div{background:rgba(9,16,32,.78);border:1px solid rgba(148,163,184,.16);border-radius:10px;padding:8px 10px}
+.readout b{color:#7dd3fc}
+select{background:rgba(8,14,28,.88);border-color:rgba(148,163,184,.22);border-radius:10px;color:#f8fafc}
+select:focus{border-color:#38bdf8;outline:0;box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+.nb-table-wrap{border-radius:10px;border-color:rgba(148,163,184,.18);background:rgba(8,14,28,.65)}
+.nb-table th{background:rgba(18,29,52,.96)}
+.nb-table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.nb-result{background:rgba(9,16,32,.78);border:1px solid rgba(56,189,248,.22);border-radius:10px;padding:10px 12px}
+.mission{background:linear-gradient(180deg,rgba(24,36,62,.85),rgba(17,27,49,.9));border:1px solid rgba(148,163,184,.16);border-radius:12px;transition:border-color .15s}
+.mission:hover{border-color:rgba(56,189,248,.38)}
+.view-bar button{border-radius:12px;border:1px solid rgba(148,163,184,.28);background:rgba(10,17,34,.8);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background .15s,border-color .15s,transform .12s}
+.view-bar button:hover{background:rgba(28,46,82,.94);border-color:#38bdf8;transform:scale(1.05)}
+.tool-act{min-height:40px;padding:6px 12px;border-radius:11px;border:1px solid rgba(148,163,184,.24);background:rgba(22,33,58,.82);color:var(--text);font-weight:700;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:background .15s,border-color .15s,transform .12s}
+.tool-act:hover{background:rgba(36,54,92,.95);border-color:#38bdf8;transform:translateY(-1px)}
+.tool-act.on{background:linear-gradient(135deg,rgba(14,165,233,.32),rgba(56,189,248,.18));border-color:#38bdf8;color:#f0f9ff}
+#nbGraph{border-radius:11px;border:1px solid rgba(56,189,248,.28);box-shadow:inset 0 0 28px rgba(0,0,0,.4)}
+body.poster-mode .app{grid-template-columns:1fr 350px!important}
+body.poster-mode .col-left{display:none!important}
+body.poster-mode #missions{display:none!important}
+@media (max-width:980px){.tool-act span{display:none}}
+
 </style>
 </head>
 <body>
@@ -275,6 +325,8 @@ body.three .view-bar{display:flex}
     </div>
   </div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
+  <button class="tool-act" id="posterBtn" type="button" title="Chế độ trình diễn / Chụp Poster">🎬<span> Trình diễn</span></button>
+  <button class="tool-act" id="snapBtn" type="button" title="Chụp ảnh bàn thí nghiệm (PNG)">📸</button>
   <button class="mode-btn" id="modeBtn" type="button" title="Chuyển chế độ 2D / 3D">🧊 3D</button>
   <button class="star-chip" id="starChip" type="button" title="Sao của bạn">⭐ <b id="starCount">0</b></button>
 </header>
@@ -507,10 +559,13 @@ class Notebook {
     const cv = $("#nbGraph"); if (!cv) return;
     const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
     cv.width = w * dpr; cv.height = h * dpr;
-    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const bg = g.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, "#0b1428"); bg.addColorStop(1, "#070e1d");
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const { xs, ys, cx, cy } = this.pairs(this.x, this.y);
     const res = $("#nbResult");
-    const L = 48, R = 12, T = 12, B = 34;
+    const L = 48, R = 14, T = 14, B = 34;
     g.font = "11px Segoe UI, system-ui, sans-serif";
     if (xs.length === 0) {
       g.fillStyle = "#6f82a8"; g.textAlign = "center";
@@ -520,12 +575,12 @@ class Notebook {
     }
     let x0 = Math.min(0, ...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys);
     if (x1 - x0 < 1e-12) { x1 += 1; } if (y1 - y0 < 1e-12) { y1 += 1; }
-    x1 += (x1 - x0) * 0.08; y1 += (y1 - y0) * 0.1;
+    x1 += (x1 - x0) * 0.08; y1 += (y1 - y0) * 0.12;
     if (x0 < 0) x0 -= (x1 - x0) * 0.05; if (y0 < 0) y0 -= (y1 - y0) * 0.05;
     const px = x => L + (x - x0) / (x1 - x0) * (w - L - R);
     const py = y => h - B - (y - y0) / (y1 - y0) * (h - T - B);
     // lưới
-    g.strokeStyle = "rgba(148,180,255,.10)"; g.lineWidth = 1; g.fillStyle = "#8ea2c8"; g.textAlign = "right"; g.textBaseline = "middle";
+    g.strokeStyle = "rgba(148,180,255,.13)"; g.lineWidth = 1; g.fillStyle = "#94a3b8"; g.textAlign = "right"; g.textBaseline = "middle";
     for (let i = 0; i <= 4; i++) {
       const yv = y0 + (y1 - y0) * i / 4, yy = py(yv);
       g.beginPath(); g.moveTo(L, yy); g.lineTo(w - R, yy); g.stroke(); g.fillText(sig(yv, 3), L - 6, yy);
@@ -535,16 +590,17 @@ class Notebook {
       const xv = x0 + (x1 - x0) * i / 4, xx = px(xv);
       g.beginPath(); g.moveTo(xx, T); g.lineTo(xx, h - B); g.stroke(); g.fillText(sig(xv, 3), xx, h - B + 4);
     }
-    g.strokeStyle = "rgba(200,220,255,.45)";
+    g.strokeStyle = "rgba(186,230,253,.5)"; g.lineWidth = 1.2;
     g.beginPath(); g.moveTo(px(x0), py(0)); g.lineTo(w - R, py(0)); g.moveTo(px(0), T); g.lineTo(px(0), h - B); g.stroke();
-    g.fillStyle = "#cfe3ff"; g.font = "bold 11px Segoe UI, system-ui, sans-serif";
+    g.fillStyle = "#e0f2fe"; g.font = "bold 11px Segoe UI, system-ui, sans-serif";
     g.textAlign = "right"; g.fillText(cx.label, w - R, h - 14);
-    g.textAlign = "left"; g.textBaseline = "top"; g.fillText(cy.label, L + 4, T);
+    g.textAlign = "left"; g.textBaseline = "top"; g.fillText(cy.label, L + 6, T);
     // đường khớp
     let fit = null;
     if (this.fit !== "none" && xs.length >= 2) fit = Fit[this.fit](xs, ys);
     if (fit) {
-      g.strokeStyle = "#fbbf24"; g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath();
+      g.save();
+      g.strokeStyle = "#fbbf24"; g.lineWidth = 2.4; g.shadowColor = "rgba(251,191,36,.55)"; g.shadowBlur = 8; g.setLineDash([7, 4]); g.beginPath();
       const N = 80; let started = false;
       for (let i = 0; i <= N; i++) {
         const xv = x0 + (x1 - x0) * i / N; const yv = fit.f(xv);
@@ -552,12 +608,26 @@ class Notebook {
         const X = px(xv), Y = clamp(py(yv), T - 4, h - B + 4);
         if (!started) { g.moveTo(X, Y); started = true; } else g.lineTo(X, Y);
       }
-      g.stroke(); g.setLineDash([]);
+      g.stroke(); g.restore();
+      // badge phương trình & R² ngay góc trên phải đồ thị
+      const eqTxt = this.fit === "prop" ? `y = ${sig(fit.a, 3)}·x` : this.fit === "inverse" ? `y = ${sig(fit.a, 3)} / x` : `y = ${sig(fit.a, 3)}·x ${fit.b >= 0 ? "+" : "−"} ${sig(Math.abs(fit.b), 2)}`;
+      const badge = `${eqTxt}  |  R² = ${fit.r2.toFixed(4)}`;
+      g.save(); g.font = "bold 10.5px Consolas, Segoe UI, monospace";
+      const bw = g.measureText(badge).width + 14;
+      g.fillStyle = "rgba(15,23,42,.86)"; g.strokeStyle = "rgba(251,191,36,.55)"; g.lineWidth = 1;
+      g.beginPath(); g.roundRect(w - R - bw, T, bw, 20, 6); g.fill(); g.stroke();
+      g.fillStyle = "#fde68a"; g.textAlign = "right"; g.textBaseline = "middle";
+      g.fillText(badge, w - R - 7, T + 10.5);
+      g.restore();
     }
-    // điểm
+    // điểm đo có vòng sáng
     xs.forEach((x, i) => {
-      g.fillStyle = "#38bdf8"; g.strokeStyle = "#e0f5ff"; g.lineWidth = 1.5;
-      g.beginPath(); g.arc(px(x), py(ys[i]), 4.5, 0, TAU); g.fill(); g.stroke();
+      const X = px(x), Y = py(ys[i]);
+      g.save();
+      g.fillStyle = "rgba(56,189,248,.22)"; g.beginPath(); g.arc(X, Y, 8.5, 0, TAU); g.fill();
+      g.fillStyle = "#38bdf8"; g.strokeStyle = "#f0f9ff"; g.lineWidth = 1.8;
+      g.beginPath(); g.arc(X, Y, 4.5, 0, TAU); g.fill(); g.stroke();
+      g.restore();
     });
     if (!res) return;
     // kết luận
@@ -749,6 +819,32 @@ const Lab = {
       if (v === "home") L3.setView(t.view); else if (v === "top") L3.setView(t.top || Object.assign({}, t.view, { pitch: 1.45 }));
       else L3.zoom(v === "in" ? 0.8 : 1.25);
     });
+    const pBtn = $("#posterBtn");
+    if (pBtn) pBtn.onclick = () => {
+      const on = document.body.classList.toggle("poster-mode");
+      pBtn.classList.toggle("on", on);
+      setTimeout(() => { this.resize(); this.active && this.active.nb && this.active.nb.drawGraph(); }, 60);
+      this.toast(on ? "🎬 Đã bật Chế độ Trình diễn / Chụp Poster!" : "Đã quay lại giao diện đầy đủ.");
+    };
+    const sBtn = $("#snapBtn");
+    if (sBtn) sBtn.onclick = () => {
+      try {
+        const c3 = $("#bench3d"), c2 = $("#bench");
+        const out = document.createElement("canvas");
+        out.width = c2.width; out.height = c2.height;
+        const ctx = out.getContext("2d");
+        if (this.is3d() && c3 && c3.width && c3.height) {
+          L3.render(this.active.scene);
+          ctx.drawImage(c3, 0, 0, out.width, out.height);
+        }
+        ctx.drawImage(c2, 0, 0, out.width, out.height);
+        const a = document.createElement("a");
+        a.download = `chantri-lab-vatly-${this.active ? this.active.id : "bench"}.png`;
+        a.href = out.toDataURL("image/png");
+        a.click();
+        this.toast("📸 Đã lưu ảnh bàn thí nghiệm sắc nét (PNG)!", "good");
+      } catch (e) { this.toast("Không chụp được ảnh: " + e.message, "bad"); }
+    };
     window.addEventListener("hdlg:update", updateStars);
     if (window.HDLG && HDLG.ready) HDLG.ready.then(updateStars);
     updateStars();
@@ -947,7 +1043,7 @@ const L3 = (() => {
     if (api.ok) return Promise.resolve(true);
     if (loading) return loading;
     loading = (async () => {
-      const urls = ["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"];
+      const urls = ["/assets/vendor/three.module.min.js", "./assets/vendor/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"];
       for (const u of urls) { try { T = await import(u); break; } catch (e) { console.warn("three", e); } }
       if (!T) return false;
       try { init(); api.ok = true; } catch (e) { console.warn(e); api.ok = false; }
@@ -961,10 +1057,10 @@ const L3 = (() => {
     canvas = $("#bench3d");
     const probe = document.createElement("canvas");
     if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw new Error("no webgl");
-    renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.outputColorSpace = T.SRGBColorSpace;
-    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+    renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.14;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     camera = new T.PerspectiveCamera(40, 1.4, 1, 4000);
     ray = new T.Raycaster();
