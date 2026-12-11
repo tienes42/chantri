@@ -3275,6 +3275,7 @@ function updateStars() {
     body.onclick = e => { const g = e.target.closest("[data-g]"); if (g) { lgFilter = g.dataset.g; draw(); return; } const l = e.target.closest("[data-l]"); if (l) L.startLesson(l.dataset.l); };
   }
   ui.lessonModal = lessonModal;
+  ui.openLessons = g => { if (g && LESSONS.GROUPS[g]) lgFilter = g; lessonModal(); };
   function ionOpts(sign) {
     return Object.entries(D.SP).filter(([k, v]) => !k.includes(":") && (sign > 0 ? /⁺$/.test(v) : /⁻$/.test(v))).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
   }
@@ -3710,6 +3711,7 @@ function updateStars() {
     setTimeout(() => { ld.classList.add("out"); setTimeout(() => ld.hidden = true, 500); }, 250);
     const q = new URLSearchParams(location.search);
     if (q.get("lesson") && LESSONS.byId(q.get("lesson"))) L.startLesson(q.get("lesson"));
+    else if (q.get("mode") === "lessons") L.ui.openLessons(q.get("group") || "all");
     else if (!q.has("free")) L.ui.welcome();
     document.addEventListener("visibilitychange", () => { if (!document.hidden) size(); });
   }).catch(e => { console.error(e); ld.hidden = true; $("#nogl").hidden = false; });

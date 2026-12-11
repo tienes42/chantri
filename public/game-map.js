@@ -192,6 +192,11 @@
       "title": "Đường Đua Neon – Gia Tốc, Chuyển Động Biến Đổi Đều, Rơi Tự Do & Chuyển Động Ném",
       "desc": "Tính gia tốc a = Δv/Δt, quãng đường s = v₀t + ½at², vận tốc v² - v₀² = 2as, sự rơi tự do và tầm bay xa của chuyển động ném."
     },
+    "game_chuyen_dong_nem": {
+      "file": "games/game_chuyen_dong_nem.html",
+      "title": "Đại Đội Quỹ Đạo 2.5D – Chuyển Động Ném Ngang & Ném Xiên",
+      "desc": "Trải nghiệm mô phỏng 2.5D trực quan với 3 bộ đề thực tiễn (Cứu trợ lũ lụt Miền Tây, Cứu hỏa cảng đêm, Robot bóng rổ): làm chủ phương trình quỹ đạo, tầm xa L, độ cao cực đại H_max và lực cản gió."
+    },
     "force_real_life_game": {
       "file": "games/force_real_life_game.html",
       "title": "Đêm Nhạc Hội Trường – Tổng Hợp Lực, Cân Bằng Lực & Lực Ma Sát Trên Mặt Nghiêng",
@@ -300,6 +305,63 @@
     "desc": "Vận dụng quy tắc tìm giá trị lớn nhất, nhỏ nhất trên đoạn để thiết kế bao bì, quy hoạch công trình và tối ưu chi phí vận tải."
   };
 
+  /* Thí nghiệm 3D trực tiếp trong Phòng Lab Hóa học 3D (phong_labhoahoc.html) */
+  const CHEM_LAB_META = {
+    "iron_o2": ["Lab Hóa 3D – Đốt dây sắt trong khí oxi", "Nung đỏ dây sắt rồi đưa vào bình O₂: sắt cháy sáng chói, bắn tia lửa tạo Fe₃O₄."],
+    "red_p_air": ["Lab Hóa 3D – Đo lượng oxi trong không khí bằng photpho đỏ", "Đốt P đỏ trong bình khí để kiểm chứng oxi chiếm khoảng 1/5 thể tích không khí."],
+    "s_burn": ["Lab Hóa 3D – Đốt lưu huỳnh trong oxi (SO₂)", "Quan sát lưu huỳnh cháy lửa xanh rực trong O₂, tạo khí SO₂ làm quỳ ẩm hóa đỏ."],
+    "mg_burn": ["Lab Hóa 3D – Magie cháy sáng chói", "Đốt magie trên đèn cồn tạo ánh sáng trắng chói và oxit MgO."],
+    "h2_pop": ["Lab Hóa 3D – Điều chế khí H₂ và thử tiếng nổ 'bụp'", "Cho Zn tác dụng HCl sinh khí H₂ và thử độ tinh khiết bằng que đóm đang cháy."],
+    "volcano_exp": ["Lab Hóa 3D – Núi lửa hóa học (NH₄)₂Cr₂O₇", "Nhiệt phân amoni đicromat tự oxi hóa – khử tạo núi tro xanh lục Cr₂O₃."],
+    "thermite_exp": ["Lab Hóa 3D – Phản ứng Nhiệt nhôm (Al + Fe₂O₃)", "Khử oxit sắt(III) bằng bột nhôm ở nhiệt độ cao theo nguyên lý hàn đường ray."],
+    "nacl_balance": ["Lab Hóa 3D – Cân muối và pha nước muối sinh lý 0,9%", "Thực hành trừ bì cân điện tử, cân 0,9 g NaCl và pha dung dịch chuẩn 100 mL."],
+    "silver_mirror": ["Lab Hóa 3D – Phản ứng tráng bạc của glucozơ", "Tạo thuốc thử Tollens và đun nhẹ với glucozơ tạo lớp bạc sáng như gương."],
+    "biuret": ["Lab Hóa 3D – Phản ứng màu Biure của protein", "Nhận biết liên kết peptit trong lòng trắng trứng bằng NaOH và CuSO₄ tạo phức tím."],
+    "protein_coag": ["Lab Hóa 3D – Đông tụ protein bằng nhiệt và axit", "Quan sát protein đông tụ khi đun nóng và phản ứng màu vàng với HNO₃ đặc."],
+    "sulfate_halide": ["Lab Hóa 3D – Nhận biết ion SO₄²⁻, Cl⁻, I⁻", "Dùng BaCl₂ và AgNO₃ tạo các kết tủa đặc trưng BaSO₄, AgCl, AgI."],
+    "amphoteric": ["Lab Hóa 3D – Hiđroxit lưỡng tính Al(OH)₃, Zn(OH)₂", "Quan sát kết tủa keo trắng tan trong kiềm dư và so sánh với NH₃ dư."],
+    "hydroxides": ["Lab Hóa 3D – Kết tủa hiđroxit Cu²⁺, Fe²⁺, Fe³⁺", "So sánh màu sắc đặc trưng của kết tủa hiđroxit kim loại chuyển tiếp và nhiệt phân Cu(OH)₂."],
+    "fake_blood": ["Lab Hóa 3D – Phức chất 'Máu giả' FeCl₃ + KSCN", "Khảo sát sự tạo phức đỏ máu đặc trưng giữa ion Fe³⁺ và phối tử SCN⁻."],
+    "golden_rain": ["Lab Hóa 3D – Kết tinh lại 'Mưa vàng' PbI₂", "Hòa tan PbI₂ khi đun nóng và quan sát tinh thể vàng óng kết tinh khi để nguội."],
+    "breathalyzer": ["Lab Hóa 3D – Phản ứng nhận biết cồn bằng K₂Cr₂O₇", "Ancol etylic khử đicromat da cam thành Cr³⁺ xanh lục trong môi trường axit."],
+    "polyol": ["Lab Hóa 3D – Nhận biết ancol đa chức bằng Cu(OH)₂", "So sánh khả năng hòa tan Cu(OH)₂ tạo phức xanh lam thẫm của glixerol, saccarozơ và etanol."],
+    "glucose_fehling": ["Lab Hóa 3D – Glucozơ khử Cu(OH)₂ tạo Cu₂O đỏ gạch", "Quan sát phức xanh lam ở nhiệt độ thường và kết tủa đỏ gạch Cu₂O khi đun nóng."],
+    "phenol_aniline": ["Lab Hóa 3D – Nhận biết phenol và anilin bằng nước brom", "Nước brom đỏ cam mất màu ngay lập tức kèm kết tủa trắng đục."],
+    "starch_iodine": ["Lab Hóa 3D – Hồ tinh bột với dung dịch iot", "Quan sát màu xanh tím đặc trưng mất đi khi đun nóng và hiện lại khi để nguội."],
+    "ester_sapon": ["Lab Hóa 3D – Xà phòng hóa etyl axetat", "Đun nóng este tách lớp với dung dịch NaOH quan sát quá trình thủy phân tạo muối tan."],
+    "h2o2_mno2": ["Lab Hóa 3D – Phân hủy H₂O₂ với xúc tác MnO₂", "Khảo sát vai trò chất xúc tác MnO₂ sinh khí O₂ làm bùng cháy que đóm còn tàn đỏ."],
+    "chromate": ["Lab Hóa 3D – Chuyển dịch cân bằng cromat ⇄ đicromat", "Thay đổi nồng độ H⁺ và OH⁻ để quan sát cân bằng đổi màu vàng ⇄ da cam."],
+    "water_soft": ["Lab Hóa 3D – Làm mềm nước cứng bằng soda (Na₂CO₃)", "Kết tủa ion Ca²⁺, Mg²⁺ thành CaCO₃, MgCO₃ giúp làm mềm nước cứng."],
+    "descaling": ["Lab Hóa 3D – Tẩy cặn đá vôi CaCO₃ bằng axit và giấm", "So sánh tốc độ phản ứng của đá vôi với axit yếu CH₃COOH và axit mạnh HCl."],
+    "ammonium": ["Lab Hóa 3D – Nhận biết ion amoni và phân đạm", "Đun muối amoni với kiềm giải phóng khí NH₃ làm giấy quỳ ẩm hóa xanh."],
+    "metal_acid": ["Lab Hóa 3D – Dãy hoạt động kim loại Mg, Zn, Fe, Cu", "So sánh tốc độ sủi bọt H₂ với HCl và phản ứng của Cu với HNO₃ đặc."],
+    "cu_nh3": ["Lab Hóa 3D – Phức chất đồng [Cu(NH₃)₄]²⁺ (Nước Svayde)", "Nhỏ từ từ NH₃ vào CuSO₄ thấy kết tủa xanh rồi tan tạo phức xanh lam thẫm."],
+    "acetylene": ["Lab Hóa 3D – Điều chế C₂H₂ và làm mất màu nước brom", "Phản ứng CaC₂ với nước sinh axetilen, dẫn khí sục vào ống nước brom mất màu."],
+    "kmno4_redox": ["Lab Hóa 3D – Phản ứng oxi hóa khử với thuốc tím KMnO₄", "Quan sát ion MnO₄⁻ tím bị khử mất màu bởi Fe²⁺ và SO₃²⁻ trong môi trường axit."],
+    "cuso4_anh": ["Lab Hóa 3D – Nhận biết nước bằng CuSO₄ khan", "So sánh CuSO₄ khan trắng trong cồn tuyệt đối và hóa xanh khi gặp nước."],
+    "indicators": ["Lab Hóa 3D – Ba chất chỉ thị axit, bazơ và thang pH", "Thử quỳ tím, phenolphtalein, metyl da cam trong môi trường axit, kiềm và trung tính."],
+    "oxide_acid": ["Lab Hóa 3D – Hòa tan oxit bazơ CuO, Fe₂O₃ bằng axit", "Quan sát dung dịch muối đồng xanh và muối sắt(III) vàng nâu khi đun với HCl."],
+    "sodium_water": ["Lab Hóa 3D – Kim loại kiềm Natri tác dụng với nước", "Thả mẩu Na vào cốc nước có phenolphtalein: Na chạy tròn, sủi H₂, dung dịch hóa hồng."],
+    "sugar_snake": ["Lab Hóa 3D – Tính háo nước của H₂SO₄ đặc ('Con rắn than')", "Rót H₂SO₄ đặc vào đường kính quan sát phản ứng than hóa sinh cột than xốp."],
+    "thiosulfate": ["Lab Hóa 3D – Tốc độ phản ứng Na₂S₂O₃ + HCl theo nhiệt độ", "So sánh tốc độ tạo vẩn đục lưu huỳnh giữa ống nghiệm nguội và ống nghiệm đun nóng."],
+    "javel": ["Lab Hóa 3D – Tính tẩy màu của nước Javel và cảnh báo khí Cl₂", "Thử tác dụng tẩy màu của Javel và cảnh báo không trộn Javel với axit."],
+    "halogens": ["Lab Hóa 3D – Halogen mạnh đẩy halogen yếu (Cl₂, Br₂, I₂)", "So sánh tính oxi hóa giảm dần trong nhóm VIIA và nhận biết I₂ bằng hồ tinh bột."],
+    "metal_trees": ["Lab Hóa 3D – 'Cây bạc' và đinh sắt mạ đồng", "Kim loại mạnh đẩy kim loại yếu ra khỏi dung dịch muối AgNO₃ và CuSO₄."],
+    "limewater_co2": ["Lab Hóa 3D – Thổi CO₂ vào nước vôi trong", "Quan sát kết tủa CaCO₃ xuất hiện rồi tan dần khi sục dư CO₂."],
+    "heat_dissolve": ["Lab Hóa 3D – Quá trình hòa tan tỏa nhiệt và thu nhiệt", "Đo sự thay đổi nhiệt độ khi hòa tan NaOH rắn (tỏa nhiệt) và NH₄Cl rắn (thu nhiệt)."],
+    "cobalt": ["Lab Hóa 3D – Cân bằng phức Coban(II) đổi màu theo nhiệt", "Đun nóng và để nguội dung dịch CoCl₂ quan sát chuyển dịch màu hồng ⇄ xanh lam."],
+    "iodine_subl": ["Lab Hóa 3D – Sự thăng hoa của tinh thể iot", "Đun nóng tinh thể I₂ quan sát hơi tím bốc lên và kết tinh lại khi gặp lạnh."],
+    "titration": ["Lab Hóa 3D – Chuẩn độ axit – bazơ với phenolphtalein", "Nhỏ từ từ HCl vào bình NaOH có chất chỉ thị đến đúng điểm tương đương mất màu hồng."]
+  };
+
+  const CHEM_GROUP_META = {
+    "combustion": ["Phòng Lab Hóa học 3D – Thí nghiệm Đốt cháy và Khí", "Thực hành các thí nghiệm 3D về oxi, sự cháy, điều chế và thử tính chất chất khí."],
+    "solution": ["Phòng Lab Hóa học 3D – Thí nghiệm Dung dịch và Tốc độ", "Thực hành pha chế dung dịch, đo nhiệt độ, thang pH, chuẩn độ và tốc độ phản ứng."],
+    "inorganic": ["Phòng Lab Hóa học 3D – Thí nghiệm Hóa vô cơ", "Thực hành phản ứng kim loại, oxit, axit, bazơ, muối, halogen và phức chất trong không gian 3D."],
+    "organic": ["Phòng Lab Hóa học 3D – Thí nghiệm Hóa hữu cơ", "Thực hành nhận biết hiđrocacbon, ancol, phenol, glucozơ, tinh bột, este và protein trong không gian 3D."],
+    "all": ["Phòng Lab Hóa học 3D – Thực hành 50 thí nghiệm trực quan", "Tự do pha chế 94 hóa chất hoặc chọn làm theo 50 bài thí nghiệm 3D bám sát chương trình."]
+  };
+
   /* [môn, lớp, "đầu tên bài (chữ thường)" hoặc "mã chương topic", game]
      Game có nhiều đề (A/B/C, mỗi đề một nội dung): ghi "game:set=B" để mở đúng đề của bài đó.
      Duyệt từ trên xuống, dòng khớp đầu tiên thắng → luật theo TÊN BÀI đặt trước luật theo CHƯƠNG. */
@@ -346,6 +408,7 @@
     ["physics", 10, "bài 4: độ dịch chuyển", "game_robot"],
     ["physics", 10, "bài 6: đồ thị độ dịch chuyển", "game_robot"],
     ["physics", 10, "bài 7: gia tốc", "game_giatoc"],
+    ["physics", 10, "bài 10: chuyển động ném", "game_chuyen_dong_nem"],
     ["physics", 10, "bài 11: tổng hợp và phân tích lực", "force_real_life_game"],
     ["physics", 10, "bài 12: định luật 1 và định luật 2 newton", "game_newton"],
     ["physics", 10, "bài 17: công và công suất", "game_nang_luong:set=A"],              // xe điện, từng kWh
@@ -405,7 +468,118 @@
     ["math", 12, "bài 16: công thức tính góc", "game_toa_do_oxyz:set=C"],
     ["math", 12, "l12-ch05-phuong-phap-toa-do-khong-gian", "game_toa_do_oxyz:set=B"], // mặt phẳng, mặt cầu
     ["math", 12, "l12-ch04-nguyen-ham-tich-phan", "game_nguyen_ham"],
-    ["math", 12, "l12-ch06-xac-suat-co-dieu-kien", "game_on_tap_thpt:set=C"]            // phân loại thanh long bằng Bayes
+    ["math", 12, "l12-ch06-xac-suat-co-dieu-kien", "game_on_tap_thpt:set=C"],           // phân loại thanh long bằng Bayes
+    // ---------- HÓA HỌC 6 ----------
+    ["chemistry", 6, "bài 2: tính chất của chất", "chem_lab:iodine_subl"],
+    ["chemistry", 6, "bài 3: oxygen", "chem_lab:iron_o2"],
+    ["chemistry", 6, "bài 4: không khí", "chem_lab:red_p_air"],
+    ["chemistry", 6, "bài 10: dung dịch", "chem_lab:nacl_balance"],
+    ["chemistry", 6, "l6-ch04-hon-hop-va-tach-chat", "chem_lab:golden_rain"],
+    ["chemistry", 6, "l6-ch02-oxygen-va-khong-khi", "chem_lab:group=combustion"],
+    ["chemistry", 6, "l6-ch01-cac-the-cua-chat", "chem_lab:group=solution"],
+    ["chemistry", 6, "l6-ch03-vat-lieu-nhien-lieu-thuc-pham", "chem_lab:group=combustion"],
+    // ---------- HÓA HỌC 7 ----------
+    ["chemistry", 7, "bài 4: nguyên tố kim loại", "chem_lab:mg_burn"],
+    ["chemistry", 7, "bài 7: sự tạo thành ion", "chem_lab:sulfate_halide"],
+    ["chemistry", 7, "l7-ch01-nguyen-tu-bang-tuan-hoan", "chem_lab:group=inorganic"],
+    ["chemistry", 7, "l7-ch02-phan-tu-don-chat-hop-chat", "chem_lab:group=inorganic"],
+    ["chemistry", 7, "l7-ch03-lien-ket-hoa-tri-cthh", "chem_lab:group=inorganic"],
+    // ---------- HÓA HỌC 8 ----------
+    ["chemistry", 8, "bài 1: sử dụng một số hóa chất", "chem_lab:nacl_balance"],
+    ["chemistry", 8, "bài 2: biến đổi vật lí", "chem_lab:cuso4_anh"],
+    ["chemistry", 8, "bài 3: phản ứng hóa học và năng lượng", "chem_lab:heat_dissolve"],
+    ["chemistry", 8, "bài 5: dung dịch và nồng độ", "chem_lab:nacl_balance"],
+    ["chemistry", 8, "bài 8: tốc độ phản ứng", "chem_lab:thiosulfate"],
+    ["chemistry", 8, "bài 9: acid", "chem_lab:h2_pop"],
+    ["chemistry", 8, "bài 10: base và thang ph", "chem_lab:indicators"],
+    ["chemistry", 8, "bài 11: oxide", "chem_lab:oxide_acid"],
+    ["chemistry", 8, "bài 12: muối", "chem_lab:descaling"],
+    ["chemistry", 8, "bài 13: phân bón hóa học", "chem_lab:ammonium"],
+    ["chemistry", 8, "l8-ch01-phan-ung-hoa-hoc", "chem_lab:h2o2_mno2"],
+    ["chemistry", 8, "l8-ch02-hop-chat-thong-dung", "chem_lab:group=inorganic"],
+    // ---------- HÓA HỌC 9 ----------
+    ["chemistry", 9, "bài 1: tính chất chung của kim loại", "chem_lab:iron_o2"],
+    ["chemistry", 9, "bài 2: dãy hoạt động hóa học", "chem_lab:metal_acid"],
+    ["chemistry", 9, "bài 3: tách kim loại", "chem_lab:thermite_exp"],
+    ["chemistry", 9, "bài 4: sự khác nhau cơ bản giữa phi kim", "chem_lab:s_burn"],
+    ["chemistry", 9, "bài 7: alkene", "chem_lab:acetylene"],
+    ["chemistry", 9, "bài 9: ethylic alcohol", "chem_lab:breathalyzer"],
+    ["chemistry", 9, "bài 10: acetic acid", "chem_lab:descaling"],
+    ["chemistry", 9, "bài 11: lipid và chất béo", "chem_lab:ester_sapon"],
+    ["chemistry", 9, "bài 12: glucose", "chem_lab:silver_mirror"],
+    ["chemistry", 9, "bài 13: tinh bột", "chem_lab:starch_iodine"],
+    ["chemistry", 9, "bài 14: protein", "chem_lab:biuret"],
+    ["chemistry", 9, "hoa9_ch1", "chem_lab:group=inorganic"],
+    ["chemistry", 9, "hoa9_ch2", "chem_lab:group=organic"],
+    ["chemistry", 9, "hoa9_ch3", "chem_lab:group=organic"],
+    ["chemistry", 9, "hoa9_ch4", "chem_lab:group=organic"],
+    // ---------- HÓA HỌC 10 ----------
+    ["chemistry", 10, "bài 11: số oxi hóa", "chem_lab:kmno4_redox"],
+    ["chemistry", 10, "bài 12: lập phương trình hóa học của phản ứng oxi hóa", "chem_lab:kmno4_redox"],
+    ["chemistry", 10, "bài 13: enthalpy", "chem_lab:heat_dissolve"],
+    ["chemistry", 10, "bài 14: tính biến thiên enthalpy", "chem_lab:heat_dissolve"],
+    ["chemistry", 10, "bài 15: phương trình tốc độ phản ứng", "chem_lab:thiosulfate"],
+    ["chemistry", 10, "bài 16: các yếu tố ảnh hưởng đến tốc độ", "chem_lab:thiosulfate"],
+    ["chemistry", 10, "bài 17: vị trí, cấu hình electron và tính chất vật lí của các đơn chất nhóm viia", "chem_lab:iodine_subl"],
+    ["chemistry", 10, "bài 18: tính chất hóa học và điều chế các đơn chất nhóm viia", "chem_lab:halogens"],
+    ["chemistry", 10, "bài 19: hydrogen halide", "chem_lab:sulfate_halide"],
+    ["chemistry", 10, "bài 20: muối halide", "chem_lab:javel"],
+    ["chemistry", 10, "bài 21: ôn tập và bài toán tổng hợp nhóm halogen", "chem_lab:halogens"],
+    ["chemistry", 10, "hoa10_ch1", "chem_lab:group=inorganic"],
+    ["chemistry", 10, "hoa10_ch2", "chem_lab:group=inorganic"],
+    ["chemistry", 10, "hoa10_ch3", "chem_lab:group=inorganic"],
+    ["chemistry", 10, "hoa10_ch4", "chem_lab:group=inorganic"],
+    ["chemistry", 10, "hoa10_ch5", "chem_lab:group=solution"],
+    ["chemistry", 10, "hoa10_ch6", "chem_lab:group=solution"],
+    ["chemistry", 10, "hoa10_ch7", "chem_lab:group=inorganic"],
+    // ---------- HÓA HỌC 11 ----------
+    ["chemistry", 11, "bài 1: khái niệm về cân bằng hóa học", "chem_lab:chromate"],
+    ["chemistry", 11, "bài 2: chuyển dịch cân bằng hóa học", "chem_lab:cobalt"],
+    ["chemistry", 11, "bài 3: sự điện li, ph của dung dịch", "chem_lab:titration"],
+    ["chemistry", 11, "bài 5: ammonia và muối ammonium", "chem_lab:ammonium"],
+    ["chemistry", 11, "bài 6: một số hợp chất của nitrogen", "chem_lab:volcano_exp"],
+    ["chemistry", 11, "bài 7: sulfur và sulfur dioxide", "chem_lab:s_burn"],
+    ["chemistry", 11, "bài 8: sulfuric acid", "chem_lab:sugar_snake"],
+    ["chemistry", 11, "bài 14: hydrocarbon không no", "chem_lab:acetylene"],
+    ["chemistry", 11, "bài 17: alcohol", "chem_lab:polyol"],
+    ["chemistry", 11, "bài 18: phenol", "chem_lab:phenol_aniline"],
+    ["chemistry", 11, "bài 19: hợp chất carbonyl", "chem_lab:silver_mirror"],
+    ["chemistry", 11, "bài 20: carboxylic acid", "chem_lab:descaling"],
+    ["chemistry", 11, "hoa11_ch1", "chem_lab:group=solution"],
+    ["chemistry", 11, "hoa11_ch2", "chem_lab:group=inorganic"],
+    ["chemistry", 11, "hoa11_ch3", "chem_lab:group=organic"],
+    ["chemistry", 11, "hoa11_ch4", "chem_lab:group=organic"],
+    ["chemistry", 11, "hoa11_ch5", "chem_lab:group=organic"],
+    ["chemistry", 11, "hoa11_ch6", "chem_lab:group=organic"],
+    // ---------- HÓA HỌC 12 ----------
+    ["chemistry", 12, "bài 1: ester", "chem_lab:ester_sapon"],
+    ["chemistry", 12, "bài 2: lipid và chất béo", "chem_lab:ester_sapon"],
+    ["chemistry", 12, "bài 3: xà phòng", "chem_lab:ester_sapon"],
+    ["chemistry", 12, "bài 4: giới thiệu về carbohydrate", "chem_lab:glucose_fehling"],
+    ["chemistry", 12, "bài 5: saccharose", "chem_lab:polyol"],
+    ["chemistry", 12, "bài 6: tinh bột", "chem_lab:starch_iodine"],
+    ["chemistry", 12, "bài 7: amine", "chem_lab:phenol_aniline"],
+    ["chemistry", 12, "bài 8: amino acid", "chem_lab:biuret"],
+    ["chemistry", 12, "bài 9: peptide, protein", "chem_lab:protein_coag"],
+    ["chemistry", 12, "bài 12: thế điện cực", "chem_lab:metal_trees"],
+    ["chemistry", 12, "bài 14: cấu tạo và tính chất vật lí, tính chất hóa học của kim loại", "chem_lab:metal_acid"],
+    ["chemistry", 12, "bài 15: tách kim loại", "chem_lab:thermite_exp"],
+    ["chemistry", 12, "bài 16: sự ăn mòn kim loại", "chem_lab:metal_trees"],
+    ["chemistry", 12, "bài 17: nguyên tố nhóm ia", "chem_lab:sodium_water"],
+    ["chemistry", 12, "bài 18: một số hợp chất quan trọng của kim loại kiềm", "chem_lab:amphoteric"],
+    ["chemistry", 12, "bài 19: nguyên tố nhóm iia", "chem_lab:limewater_co2"],
+    ["chemistry", 12, "bài 20: nước cứng", "chem_lab:water_soft"],
+    ["chemistry", 12, "bài 21: đại cương về kim loại chuyển tiếp", "chem_lab:hydroxides"],
+    ["chemistry", 12, "bài 22: sơ lược về phức chất", "chem_lab:fake_blood"],
+    ["chemistry", 12, "bài 23: một số tính chất và ứng dụng của phức chất", "chem_lab:cu_nh3"],
+    ["chemistry", 12, "hoa12_ch1", "chem_lab:group=organic"],
+    ["chemistry", 12, "hoa12_ch2", "chem_lab:group=organic"],
+    ["chemistry", 12, "hoa12_ch3", "chem_lab:group=organic"],
+    ["chemistry", 12, "hoa12_ch4", "chem_lab:group=organic"],
+    ["chemistry", 12, "hoa12_ch5", "chem_lab:group=inorganic"],
+    ["chemistry", 12, "hoa12_ch6", "chem_lab:group=inorganic"],
+    ["chemistry", 12, "hoa12_ch7", "chem_lab:group=inorganic"],
+    ["chemistry", 12, "hoa12_ch8", "chem_lab:group=inorganic"]
   ];
 
 
@@ -434,11 +608,33 @@
     const GAME_ALIAS = { "function_challenge": "function-challenge", "store-management": "store_management" };
 
     let rawKey = chooseKey(s, g, lesson.topic, lesson.title);
+    if (!rawKey && s === "chemistry") rawKey = "chem_lab:group=all";
     if (!rawKey && lesson.game_type) {
       const candidate = String(GAME_ALIAS[lesson.game_type] || lesson.game_type).trim().replace(/\.html$/i, "");
       if (candidate && !LEGACY_UNMAPPED_GAMES.has(candidate)) rawKey = candidate;
     }
     if (!rawKey) return null;
+
+    if (String(rawKey).startsWith("chem_lab:")) {
+      const target = String(rawKey).slice("chem_lab:".length);
+      if (target.startsWith("group=")) {
+        const grp = target.slice("group=".length) || "all";
+        const gm = CHEM_GROUP_META[grp] || CHEM_GROUP_META.all;
+        return {
+          game_type: rawKey,
+          game_title: gm[0],
+          game_description: gm[1],
+          url: `phong_labhoahoc.html?mode=lessons&group=${encodeURIComponent(grp)}&lesson_id=${encodeURIComponent(lesson.id || "")}`
+        };
+      }
+      const cm = CHEM_LAB_META[target] || CHEM_GROUP_META.all;
+      return {
+        game_type: rawKey,
+        game_title: cm[0],
+        game_description: cm[1],
+        url: `phong_labhoahoc.html?lesson=${encodeURIComponent(target)}&lesson_id=${encodeURIComponent(lesson.id || "")}`
+      };
+    }
 
     const [key, setParam] = String(rawKey).split(":set=");
     const meta = HDLG_GAME_META[key] || {

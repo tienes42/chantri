@@ -3487,11 +3487,8 @@ KD[5] = mk25({
     // tay cầm (vẽ sau để nằm trước bàn tay)
     ctx.fillStyle = "#7c2d12"; ctx.beginPath(); ctx.arc(hpx, hpy, 4.2 * s, 0, TAU); ctx.fill(); inkStroke(1.2 * s); ctx.fillStyle = "rgba(255,237,213,0.6)"; ctx.beginPath(); ctx.arc(hpx - 1.2 * s, hpy - 1.2 * s, 1.4 * s, 0, TAU); ctx.fill();
     if (!m) { beeKeeper(W * 0.17, g.gy - 4 * s, 1.9 * s, { pose: rs ? (rs === "win" ? "cheer" : "panic") : "point", dir: 1 }); hero(W * 0.27, g.gy, 1.9 * s, heroA({ pose: rs ? (rs === "win" ? "cheer" : "think") : "think", dir: 1 })); }
-    // ---------- bảng dữ kiện + nhãn trung tính ----------
-    if (!r || !m) { const bw = (m ? 230 : 250) * s, bx = m ? (W - bw) / 2 : W - bw - 22 * s, by = m ? L.top + 134 * s : L.top + 98 * s, lh = (m ? 15 : 19) * s, bh = lh * 3 + 30 * s;
-      ctx.strokeStyle = "#3f2a14"; ctx.lineWidth = 3 * s; if (!m) { ctx.beginPath(); ctx.moveTo(bx + 20 * s, by + bh); ctx.lineTo(bx + 20 * s, g.gy - 30 * s); ctx.moveTo(bx + bw - 20 * s, by + bh); ctx.lineTo(bx + bw - 20 * s, g.gy - 30 * s); ctx.stroke(); }
-      panel(bx, by + bh, bw, bh, 5 * s, "#57351a", {}); T("SỔ TAY TRẠI ONG", bx + bw / 2, by + 16 * s, (m ? 9 : 10.5) * s, "#fde68a", "center", 900);
-      [`mật bắt đầu văng khi a_ht ≥ ${c.an} m/s²`, `bánh sáp vỡ khi a_ht > ${c.ac} m/s²`, `bạc đạn chịu tối đa f = ${fmt(c.fmax, 1)} vòng/s`].forEach((t2, i) => T("• " + t2, bx + 14 * s, by + 18 * s + lh * (i + 1), (m ? 9 : 11) * s, "#fef3c7", "left", 800)); }
+    // ---------- dữ kiện chặng (gửi sang khung Nhiệm vụ chặng, không vẽ che canvas) ----------
+    if (window.__hdlgFeedNote) window.__hdlgFeedNote([`mật bắt đầu văng khi a_ht ≥ ${c.an} m/s²`, `bánh sáp vỡ khi a_ht > ${c.ac} m/s²`, `bạc đạn chịu tối đa f = ${fmt(c.fmax, 1)} vòng/s`]);
     if (setup) { const P = g.P(rc + 6, th, g.yf - g.Fh); tag(`khe r = ${Math.round(rc)} cm`, P.x + (m ? 6 : 30) * s, P.y - 14 * s, (m ? 8.5 : 10) * s);
       tag(`f = ${fmt(p.f, 1)} vòng/s`, g.kx - g.kr - (m ? 26 : 46) * s, g.ky - g.kr - (m ? 10 : 14) * s, (m ? 8.5 : 10) * s);
       // thước khe
@@ -3661,10 +3658,8 @@ KD[6] = mk25({
     // ---------- nhân vật bên lề ----------
     const rs = r && r.st ? r.q.o : null;
     if (!m) { npc(g.pile.x + g.pile.w + 20 * s, g.gy - 18 * s, 2 * s, { top: "#0ea5e9", bot: "#1e293b", hat: "non", pose: rs ? (rs === "win" ? "cheer" : "panic") : "work", dir: -1 }); hero(W - 60 * s, g.gy - 20 * s, 2 * s, heroA({ pose: rs ? (rs === "win" ? "cheer" : "think") : "point", dir: -1 })); }
-    // ---------- bảng dữ kiện ----------
-    if (!(m && r)) { const bw = (m ? 270 : 318) * s, bx = m ? (W - bw) / 2 : 14 * s, by = m ? L.top + 128 * s : L.top + 78 * s, lh = (m ? 14 : 18) * s, bh = lh * 4 + 22 * s;
-      ctx.fillStyle = "#14532d"; rr(bx, by, bw, bh, 6 * s); ctx.fill(); ctx.strokeStyle = "#a16207"; ctx.lineWidth = 4 * s; ctx.stroke(); T("VỰA HÀNG – ĐƠN CHUYẾN NÀY", bx + bw / 2, by + 14 * s, (m ? 8.5 : 10) * s, "#fde68a", "center", 900);
-      [`khách đặt ít nhất ${c.nn} bao · ${c.ms} kg/bao · g = 10 m/s²`, `phuộc nén thêm quá ${fmt(c.dmax, 1)} cm là chạm đáy`, `nén thêm dưới ${fmt(c.dmin, 1)} cm: cứng quá, xe nảy văng bao`, `phuộc sau gồm 2 lò xo song song`].forEach((t2, i) => T("• " + t2, bx + 10 * s, by + 14 * s + lh * (i + 1), (m ? 8.5 : 10.5) * s, "#f0fdf4", "left", 800)); }
+    // ---------- dữ kiện chặng (gửi sang khung Nhiệm vụ chặng, không vẽ che canvas) ----------
+    if (window.__hdlgFeedNote) window.__hdlgFeedNote([`khách đặt ít nhất ${c.nn} bao · ${c.ms} kg/bao · g = 10 m/s²`, `phuộc nén thêm quá ${fmt(c.dmax, 1)} cm là chạm đáy`, `nén thêm dưới ${fmt(c.dmin, 1)} cm: cứng quá, xe nảy văng bao`, `phuộc sau gồm 2 lò xo song song`]);
     // nhãn trung tính
     if (setup) { const [ra, rb] = this.rackTop(g, null); tag(`n = ${p.n} bao`, (ra.x + rb.x) / 2, ra.y - Math.ceil(p.n / 2) * g.sh * 0.88 - (m ? 14 : 18) * s, (m ? 8.5 : 10) * s);
       const sT = B(6, -46); tag(`lò xo k = ${fmt(KS[p.k], 1)} kN/m`, sT.x + (m ? 30 : 64) * s, B(0, -17).y + (m ? 26 : 40) * s, (m ? 8.5 : 10) * s); }
@@ -3823,10 +3818,9 @@ KD[7] = mk25({
       if (setup) { ctx.strokeStyle = "rgba(241,245,249,0.85)"; ctx.lineWidth = 1.2 * s; ctx.setLineDash([3 * s, 3 * s]); ctx.beginPath(); ctx.moveTo(xc, g.sy + sr + 2 * s); ctx.lineTo(xc, ly + lh2); ctx.stroke(); ctx.setLineDash([]); }
     }
     if (!m) hero(W * 0.535, g.gy, 2.1 * s, heroA({ pose: rs ? (rs === "win" ? "cheer" : "think") : "point", dir: -1 }));
-    // ---------- bảng dữ kiện + kệ thẻ gá ----------
-    if (!(m && r)) { const bw = (m ? 270 : 318) * s, bx = m ? (W - bw) / 2 : 14 * s, by = m ? L.top + 128 * s : L.top + 70 * s, lh = (m ? 13.5 : 18) * s, bh = lh * 5 + 20 * s;
-      ctx.fillStyle = "#14532d"; rr(bx, by, bw, bh, 6 * s); ctx.fill(); ctx.strokeStyle = "#a16207"; ctx.lineWidth = 4 * s; ctx.stroke(); T("PHIẾU ĐẶT HÀNG – CỬA PHÒNG SƠN", bx + bw / 2, by + 13 * s, (m ? 8.5 : 10) * s, "#fde68a", "center", 900);
-      [`cuộn phôi: đoạn l₀ = 60 cm có k₀ = 150 N/m`, `mở hết cửa, cụm lò xo giãn thêm Δx = ${fmt(c.dx * 100, 0)} cm`, `cửa tự khép hẳn khi lực kéo ≥ ${c.Fmin} N`, `lực kéo > ${c.Fmax} N: cửa đóng sầm, vỡ kính`, `mỗi đoạn giãn quá ${Math.round(c.eps * 100)}% chiều dài của nó là hỏng`].forEach((t2, i) => T("• " + t2, bx + 10 * s, by + 12 * s + lh * (i + 1), (m ? 8.3 : 10.5) * s, "#f0fdf4", "left", 800));
+    // ---------- dữ kiện chặng (gửi sang khung Nhiệm vụ chặng) + kệ thẻ gá ----------
+    if (window.__hdlgFeedNote) window.__hdlgFeedNote([`cuộn phôi: đoạn l₀ = 60 cm có k₀ = 150 N/m`, `mở hết cửa, cụm lò xo giãn thêm Δx = ${fmt(c.dx * 100, 0)} cm`, `cửa tự khép hẳn khi lực kéo ≥ ${c.Fmin} N`, `lực kéo > ${c.Fmax} N: cửa đóng sầm, vỡ kính`, `mỗi đoạn giãn quá ${Math.round(c.eps * 100)}% chiều dài của nó là hỏng`]);
+    if (!(m && r)) {
       const c0 = g.card(0), c4 = g.card(4); ctx.fillStyle = "#57351a"; ctx.fillRect(c0.x - 4 * s, c0.y + c0.h + 1 * s, c4.x + c4.w - c0.x + 8 * s, 5 * s); inkStroke(1 * s); rim(c0.x - 4 * s, c0.y + c0.h + 1.5 * s, c4.x + c4.w + 4 * s, c0.y + c0.h + 1.5 * s, "rgba(255,237,213,0.5)", 1 * s);
       AR.forEach((v, i) => { const b = g.card(i); arCard(b.x, b.y, b.w, b.h, i, { m, ghost: i === p.a || !!carrying("ar" + i) }); });
       if (!m) T("KỆ THẺ GÁ GHÉP", c0.x + c4.x + c4.w - c0.x + 2 * s, c0.y - 6 * s, 8.5 * s, "#292524", "right", 900); }
@@ -3974,10 +3968,8 @@ KD[8] = mk25({
         else { ctx.strokeStyle = "rgba(253,230,138,0.4)"; ctx.setLineDash([3 * s, 3 * s]); ctx.lineWidth = 1 * s; ctx.strokeRect(P.x - rk.cw * 0.32, P.y + 2 * s, rk.cw * 0.64, hh + 4 * s); ctx.setLineDash([]); }
         T(`${fmt(kv, 1)}`, P.x, P.y + hh + (m ? 12 : 18) * s, (m ? 8 : 10) * s, "#fef3c7", "center", 900); });
       T("kN/m", rk.x + 3.5 * rk.cw, rk.y + rk.ch + (m ? 1 : 0) * s, (m ? 7 : 8.5) * s, "#fde68a", "center", 800); }
-    // ---------- bảng dữ kiện ----------
-    if (!(m && r)) { const bw = (m ? 270 : 318) * s, bx = m ? (W - bw) / 2 : 14 * s, by = m ? L.top + 128 * s : L.top + 70 * s, lh = (m ? 13.5 : 18) * s, bh = lh * 5 + 20 * s;
-      ctx.fillStyle = "#14532d"; rr(bx, by, bw, bh, 6 * s); ctx.fill(); ctx.strokeStyle = "#a16207"; ctx.lineWidth = 4 * s; ctx.stroke(); T("SỔ KỸ THUẬT – ĐU QUAY LÒ XO", bx + bw / 2, by + 13 * s, (m ? 8.5 : 10) * s, "#fde68a", "center", 900);
-      [`ghế + khách: m = ${c.m} kg · lò xo chưa giãn: r₀ = 3 m`, `khách thấy vui khi ghế chạy v ≥ ${c.vn} m/s`, `lò xo giãn quá ${fmt(c.dle, 1)} m: ghế quẹt hàng rào`, `khớp treo lò xo chịu tối đa ${c.Fj} N`, `ghế quay tròn quanh trục, lò xo kéo về tâm`].forEach((t2, i) => T("• " + t2, bx + 10 * s, by + 12 * s + lh * (i + 1), (m ? 8.3 : 10.5) * s, "#f0fdf4", "left", 800)); }
+    // ---------- dữ kiện chặng (gửi sang khung Nhiệm vụ chặng, không vẽ che canvas) ----------
+    if (window.__hdlgFeedNote) window.__hdlgFeedNote([`ghế + khách: m = ${c.m} kg · lò xo chưa giãn: r₀ = 3 m`, `khách thấy vui khi ghế chạy v ≥ ${c.vn} m/s`, `lò xo giãn quá ${fmt(c.dle, 1)} m: ghế quẹt hàng rào`, `khớp treo lò xo chịu tối đa ${c.Fj} N`, `ghế quay tròn quanh trục, lò xo kéo về tâm`]);
     if (setup) { tag(`f = ${p.f} vòng/phút`, m ? g.wx - g.wr - 50 * s : g.wx, m ? g.wy - 6 * s : g.wy - g.wr - 18 * s, (m ? 8.5 : 10) * s); tag(`lò xo k = ${fmt(KK[p.k], 1)} kN/m`, cx, g.yh + (m ? 64 : 120) * s, (m ? 8.5 : 10) * s); }
     // lò xo đang mang
     KK.forEach((kv, i) => { const cy2 = carrying("kk" + i); if (cy2) { coil(cy2.x, cy2.y - 24 * s, cy2.x, cy2.y + 24 * s, 6 + i, (m ? 6 : 9) * s, SPC8[i], { w: (1.4 + i * 0.25) * s }); ctx.save(); ctx.setLineDash([4 * s, 3 * s]); ctx.strokeStyle = "rgba(241,245,249,0.9)"; ctx.lineWidth = 1.6 * s; ctx.beginPath(); ctx.ellipse(cx, g.yh, (m ? 50 : 110) * s, (m ? 24 : 44) * s, 0, 0, TAU); ctx.stroke(); ctx.restore(); } });

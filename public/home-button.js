@@ -99,3 +99,112 @@
   var s = document.createElement("script"); s.src = "/games/math-format.js";
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* Trong game có thanh HUD thông số (#telemetryLine1): tự đẩy HUD xuống dưới header khi header rớt 2 dòng
+   (tránh nút Kết Cục / Cốt truyện / Trang chủ đè lên thanh nhiệm vụ trên mọi cỡ màn hình) */
+(function () {
+  "use strict";
+  if (window.__hdlgHudGuard || !/\/games\//.test(location.pathname)) return;
+  window.__hdlgHudGuard = true;
+
+  function findHudWrap(tel) {
+    var cur = tel;
+    while (cur && cur.parentElement && cur.parentElement !== document.body) {
+      cur = cur.parentElement;
+    }
+    return cur && cur.parentElement === document.body ? cur : null;
+  }
+
+  function initHudGuard() {
+    var tel = document.getElementById("telemetryLine1");
+    if (!tel) return;
+    var hudWrap = findHudWrap(tel);
+    if (!hudWrap) return;
+
+    // Thu thập các khối thanh trên cùng (body > header ở 40 game chuẩn, hoặc khối chứa btnExitGame / btnNotebook ở force_real_life_game)
+    var topBars = [];
+    var header = document.querySelector("body > header");
+    if (header) topBars.push(header);
+    ["btnExitGame", "btnNotebook"].forEach(function (id) {
+      var el = document.getElementById(id);
+      var topEl = el ? findHudWrap(el) : null;
+      if (topEl && topEl !== hudWrap && topBars.indexOf(topEl) < 0) topBars.push(topEl);
+    });
+    if (!topBars.length) return;
+
+    // Thu gọn nhẹ padding/gap header ở màn hình vừa để hạn chế rớt dòng không cần thiết
+    if (!document.getElementById("hdlgHudGuardCss")) {
+      var st = document.createElement("style");
+      st.id = "hdlgHudGuardCss";
+      st.textContent =
+        "@media (max-width:1200px){" +
+          "body > header{padding-left:10px!important;padding-right:10px!important;row-gap:6px!important}" +
+          "body > header button,body > header .hdlg-home-inline{padding-left:10px!important;padding-right:10px!important}" +
+        "}" +
+        "@media (max-width:1080px){" +
+          "body > header,body > header > div{gap:5px!important}" +
+          "body > header button,body > header .hdlg-home-inline{padding:4px 8px!important;font-size:11.5px!important}" +
+        "}";
+      document.head.appendChild(st);
+    }
+
+    var stageMenu = document.getElementById("stageMenu");
+    var toast = document.getElementById("toast");
+    var rafId = 0;
+
+    function applyPositions() {
+      rafId = 0;
+      try {
+        var maxBottom = 0;
+        for (var i = 0; i < topBars.length; i++) {
+          var r = topBars[i].getBoundingClientRect();
+          if (r.width > 0 && r.height > 0 && r.top < 120 && r.bottom > maxBottom) {
+            maxBottom = r.bottom;
+          }
+        }
+        if (maxBottom <= 0) return;
+        var nextTop = Math.max(64, Math.ceil(maxBottom + 8));
+        hudWrap.style.top = nextTop + "px";
+        if (stageMenu) stageMenu.style.top = Math.max(56, Math.ceil(maxBottom + 6)) + "px";
+        if (toast) {
+          var tr = hudWrap.getBoundingClientRect();
+          if (tr.height > 0) toast.style.top = Math.ceil(tr.bottom + 10) + "px";
+        }
+      } catch (err) {
+        console.warn("[HUD guard] Loi cap nhat vi tri HUD:", err);
+      }
+    }
+
+    function scheduleSync() {
+      if (!rafId) rafId = requestAnimationFrame(applyPositions);
+    }
+
+    applyPositions();
+    if (typeof ResizeObserver === "function") {
+      var ro = new ResizeObserver(scheduleSync);
+      topBars.forEach(function (tb) { ro.observe(tb); });
+      ro.observe(hudWrap);
+    }
+    if (typeof MutationObserver === "function") {
+      var mo = new MutationObserver(scheduleSync);
+      topBars.forEach(function (tb) {
+        mo.observe(tb, { attributes: true, childList: true, subtree: true });
+      });
+    }
+    window.addEventListener("resize", scheduleSync);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleSync, function (err) {
+        console.warn("[HUD guard] fonts.ready warning:", err);
+      });
+    }
+    // Đồng bộ lại sau khi home-button.js chèn xong nút Trang chủ
+    setTimeout(scheduleSync, 300);
+    setTimeout(scheduleSync, 900);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initHudGuard);
+  } else {
+    initHudGuard();
+  }
+})();

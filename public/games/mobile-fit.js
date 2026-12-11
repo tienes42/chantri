@@ -16,7 +16,7 @@
   /* 0b) Lời kể mỗi chặng kèm "📋 Thông số" để tính toán — xem story-params.js */
   if (!window.__hdlgStoryParams && !document.querySelector('script[src*="story-params.js"]')) {
     var sp = document.createElement("script");
-    sp.src = (me && me.src ? me.src.replace(/mobile-fit\.js[^\/]*$/, "") : "/games/") + "story-params.js";
+    sp.src = (me && me.src ? me.src.replace(/mobile-fit\.js[^\/]*$/, "") : "/games/") + "story-params.js?v=20261211";
     (document.head || document.documentElement).appendChild(sp);
   }
 

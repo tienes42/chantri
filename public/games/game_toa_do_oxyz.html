@@ -2522,18 +2522,10 @@ const fv = (v, dp) => (v < 0 ? "−" : "") + fmt(Math.abs(v), dp === undefined ?
 function polyStr(terms, dp) {
   let s = ""; terms.forEach(([c, v]) => { if (Math.abs(c) < 1e-12) return; const a = Math.abs(c), cs = (a === 1 && v) ? "" : fmt(a, dp === undefined ? 4 : dp);
     s += s ? (c < 0 ? " − " : " + ") : (c < 0 ? "−" : ""); s += cs + v; }); return s || "0"; }
-/* sổ tính toán: giấy kẻ ô, gáy lò xo */
+/* sổ tính toán: đẩy số liệu sang khung "🎯 Nhiệm vụ chặng", không vẽ đè lên màn hình chơi */
 function noteBoard(title, lines, o) {
-  o = o || {}; const m = Z.mob, s = K, bw = (o.w || (m ? 330 : 372)) * s, bx = o.x != null ? o.x : (m ? (W - bw) / 2 : 14 * s), by = o.y != null ? o.y : (m ? L.top + 128 * s : L.top + 70 * s), lh = (m ? 13 : 16.5) * s, bh = lh * lines.length + 26 * s;
-  shadowE(bx + bw / 2, by + bh + 4 * s, bw * 0.5, 6 * s, 0.3);
-  ctx.fillStyle = "#fffdf3"; rr(bx, by, bw, bh, 6 * s); ctx.fill(); inkStroke(1.6 * s, "#1e293b");
-  ctx.save(); rr(bx, by, bw, bh, 6 * s); ctx.clip(); ctx.strokeStyle = "rgba(59,130,246,0.16)"; ctx.lineWidth = 1;
-  for (let x = bx + 8 * s; x < bx + bw; x += 8 * s) { ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(x, by + bh); ctx.stroke(); } for (let y = by + 8 * s; y < by + bh; y += 8 * s) { ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx + bw, y); ctx.stroke(); }
-  ctx.fillStyle = o.band || "#4d7c0f"; ctx.fillRect(bx, by, bw, 19 * s); ctx.strokeStyle = "rgba(220,38,38,0.45)"; ctx.lineWidth = 1.2 * s; ctx.beginPath(); ctx.moveTo(bx + 22 * s, by + 19 * s); ctx.lineTo(bx + 22 * s, by + bh); ctx.stroke(); ctx.restore();
-  for (let i = 0; i < Math.floor(bw / (22 * s)); i++) { const x = bx + 14 * s + i * 22 * s; ctx.strokeStyle = "#475569"; ctx.lineWidth = 2 * s; ctx.beginPath(); ctx.arc(x, by + 1 * s, 4 * s, Math.PI * 0.9, Math.PI * 2.1); ctx.stroke(); }
-  fitT(title, bx + bw / 2, by + 10.5 * s, (m ? 8.6 : 10) * s, bw - 20 * s, "#f7fee7", "center", 900);
-  lines.forEach((t, i) => fitT(t, bx + 27 * s, by + 19 * s + lh * (i + 0.62), (m ? 8.3 : 9.8) * s, bw - 34 * s, "#1e293b", "left", 700));
-  return { x: bx, y: by, w: bw, h: bh };
+  if (window.__hdlgFeedNote) window.__hdlgFeedNote(lines);
+  return { x: 0, y: 0, w: 0, h: 0 };
 }
 /* chuỗi chip kết quả khi chạy: list = [[text, tHiện], …]; dòng cuối mang màu kết cục */
 function resChips(r, list, o) {
